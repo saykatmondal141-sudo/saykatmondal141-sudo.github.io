@@ -197,6 +197,40 @@ dialog.lightbox::backdrop{background:rgba(16,8,8,.88);backdrop-filter:blur(6px);
 .lb-btn:hover{border-color:var(--red);background:var(--red-soft)}
 .lb-btn svg{width:20px;height:20px}
 
+/* Portfolio cover cards + filters */
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+.cover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cover-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column;width:100%;color:inherit;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.cover-card:hover,.cover-card:focus-visible{transform:translateY(-4px);border-color:var(--red);box-shadow:0 22px 44px rgba(60,20,20,.16)}
+.cover-card[hidden]{display:none}
+.cover-img{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;display:block;width:100%}
+.cover-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.cover-card:hover .cover-img img,.cover-card:focus-visible .cover-img img{transform:scale(1.04)}
+.cover-badge{position:absolute;top:12px;left:12px;z-index:2;font-size:.74rem;font-weight:800;letter-spacing:.05em;padding:6px 12px;border-radius:999px;background:rgba(20,17,17,.78);color:#fff}
+.featured-card .cover-badge{background:var(--red)}
+.cover-view{position:absolute;right:12px;bottom:12px;z-index:2;font-size:.78rem;font-weight:800;padding:8px 14px;border-radius:999px;background:rgba(20,17,17,.82);color:#fff;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}
+.cover-card:hover .cover-view,.cover-card:focus-visible .cover-view{opacity:1;transform:none}
+.cover-cap{display:block;padding:16px 18px 18px}
+.cover-cap b{display:block;font-family:"Archivo","Public Sans",sans-serif;font-size:1.05rem;line-height:1.3}
+.featured-card .cover-cap b{font-size:1.18rem}
+.cover-cap small{display:block;margin-top:4px;font-size:.84rem;font-weight:700;color:var(--muted)}
+.filter-pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.filter-pill{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:800;font-size:.92rem;transition:border-color .18s ease,background .18s ease,color .18s ease}
+.filter-pill:hover{border-color:var(--red);color:var(--ink)}
+.filter-pill[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.portfolio-data{display:none!important}
+@media (max-width:760px){
+  .featured-grid{grid-template-columns:1fr;gap:14px}
+  .cover-grid{grid-template-columns:1fr 1fr;gap:11px}
+  .cover-card{border-radius:14px}
+  .cover-cap{padding:11px 12px 13px}
+  .cover-cap b,.featured-card .cover-cap b{font-size:.9rem}
+  .featured-card .cover-cap b{font-size:1.05rem}
+  .cover-cap small{font-size:.74rem}
+  .cover-view{opacity:1;transform:none;padding:6px 10px}
+  .filter-pill{padding:9px 16px;font-size:.88rem}
+}
+
 /* Process */
 .process{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:step}
 .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px}
@@ -573,54 +607,63 @@ img{background:#f3efe9}
         <a class="btn btn-ghost" href="mailto:saykatm176@gmail.com?subject=Listing%20design%20enquiry%20%E2%80%94%20Amazon%20%2F%20bol.com">Want a set like this?</a>
       </div>
 
-      <div class="project-tabs" role="tablist" aria-label="Portfolio projects">
-        <button class="project-tab" type="button" role="tab" id="ptab-headphones" aria-selected="true" aria-controls="ppanel-headphones" data-project-tab="headphones">
-          <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="3" width="800" height="800" decoding="async" alt="White over-ear headphones main listing image thumbnail" />
-          <span><b>Headphone Listing Design</b><small>Electronics · 8 images</small></span>
+      <div class="featured-grid" aria-label="Featured portfolio sets">
+        <button class="cover-card featured-card" type="button" data-cover-project="headphones" data-category="electronics" aria-label="View the full set: Headphone Listing Design (8 images)">
+          <span class="cover-img"><img loading="eager" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="3" width="800" height="800" decoding="async" alt="White over-ear headphones main listing image thumbnail" /><span class="cover-badge">Featured · 8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Headphone Listing Design</b><small>Electronics · 8 images</small></span>
         </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-powerbank" aria-selected="false" aria-controls="ppanel-powerbank" data-project-tab="powerbank">
-          <img loading="lazy" src="data:image/webp;base64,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" width="800" height="800" decoding="async" alt="Black magnetic power bank main listing image thumbnail" />
-          <span><b>Magnetic Power Bank Listing Design</b><small>Electronics · 8 images</small></span>
+        <button class="cover-card featured-card" type="button" data-cover-project="powerbank" data-category="electronics" aria-label="View the full set: Magnetic Power Bank Listing Design (8 images)">
+          <span class="cover-img"><img loading="eager" src="data:image/webp;base64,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" width="800" height="800" decoding="async" alt="Black magnetic power bank main listing image thumbnail" /><span class="cover-badge">Featured · 8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Magnetic Power Bank Listing Design</b><small>Electronics · 8 images</small></span>
         </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-sunscreen" aria-selected="false" aria-controls="ppanel-sunscreen" data-project-tab="sunscreen">
-          <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="8" width="800" height="800" decoding="async" alt="Orange SPF 50 sunscreen face stick main listing image thumbnail" />
-          <span><b>Sunscreen Face Stick Listing Design</b><small>Skincare · 8 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-sunscreencream" aria-selected="false" aria-controls="ppanel-sunscreencream" data-project-tab="sunscreencream">
-          <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="9" width="800" height="800" decoding="async" alt="White and orange SPF 100 sunscreen cream tube main listing image thumbnail" />
-          <span><b>Sunscreen Cream Listing Design</b><small>Skincare · 7 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-earbuds" aria-selected="false" aria-controls="ppanel-earbuds" data-project-tab="earbuds">
-          <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="10" width="800" height="800" decoding="async" alt="Black wireless earbuds in LED charging case main listing image thumbnail" />
-          <span><b>Wireless Earbuds Listing Design</b><small>Electronics · 8 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-phonecase" aria-selected="false" aria-controls="ppanel-phonecase" data-project-tab="phonecase">
-          <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="11" width="800" height="800" decoding="async" alt="Navy magnetic phone case main listing image thumbnail" />
-          <span><b>Magnetic Phone Case Listing Design</b><small>Electronics · 8 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-magnesium" aria-selected="false" aria-controls="ppanel-magnesium" data-project-tab="magnesium">
-          <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="12" width="800" height="800" decoding="async" alt="Green magnesium supplement bottle main listing image thumbnail" />
-          <span><b>Magnesium Supplement Listing Design</b><small>Health · 8 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-coffee" aria-selected="false" aria-controls="ppanel-coffee" data-project-tab="coffee">
-          <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="13" width="800" height="800" decoding="async" alt="Black coffee concentrate pump bottle main listing image thumbnail" />
-          <span><b>Iced Coffee Listing Design</b><small>Food &amp; drink · 8 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-petcarespray" aria-selected="false" aria-controls="ppanel-petcarespray" data-project-tab="petcarespray">
-          <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="14" width="800" height="800" loading="lazy" decoding="async" alt="Orange flea and tick spray bottle for dogs main listing image thumbnail" />
-          <span><b>Pet Care Spray Listing Design</b><small>Pet care · 8 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-instantcoffee" aria-selected="false" aria-controls="ppanel-instantcoffee" data-project-tab="instantcoffee">
-          <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="15" width="800" height="800" loading="lazy" decoding="async" alt="Glass jar of instant coffee main listing image thumbnail" />
-          <span><b>Instant Coffee Listing Design</b><small>Food &amp; beverage · 8 images</small></span>
-        </button>
-        <button class="project-tab" type="button" role="tab" id="ptab-magnesiumglycinate" aria-selected="false" aria-controls="ppanel-magnesiumglycinate" data-project-tab="magnesiumglycinate">
-          <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="16" width="800" height="800" loading="lazy" decoding="async" alt="White magnesium glycinate supplement bottle main listing image thumbnail" />
-          <span><b>Magnesium Glycinate Listing Design</b><small>Health · 8 images</small></span>
+        <button class="cover-card featured-card" type="button" data-cover-project="sunscreen" data-category="skincare" aria-label="View the full set: Sunscreen Face Stick Listing Design (8 images)">
+          <span class="cover-img"><img loading="eager" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="8" width="800" height="800" decoding="async" alt="Orange SPF 50 sunscreen face stick main listing image thumbnail" /><span class="cover-badge">Featured · 8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Sunscreen Face Stick Listing Design</b><small>Skincare · 8 images</small></span>
         </button>
       </div>
 
-      <div class="project-panel" role="tabpanel" id="ppanel-headphones" aria-labelledby="ptab-headphones">
+      <div class="filter-pills" role="group" aria-label="Filter portfolio by category">
+        <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-pill" type="button" data-filter="electronics" aria-pressed="false">Electronics</button>
+        <button class="filter-pill" type="button" data-filter="skincare" aria-pressed="false">Skincare &amp; Medical</button>
+      </div>
+
+      <div class="cover-grid" aria-label="More portfolio sets">
+        <button class="cover-card" type="button" data-cover-project="sunscreencream" data-category="skincare" aria-label="View the full set: Sunscreen Cream Listing Design (7 images)">
+          <span class="cover-img"><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="9" width="800" height="800" decoding="async" alt="White and orange SPF 100 sunscreen cream tube main listing image thumbnail" /><span class="cover-badge">7 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Sunscreen Cream Listing Design</b><small>Skincare · 7 images</small></span>
+        </button>
+        <button class="cover-card" type="button" data-cover-project="earbuds" data-category="electronics" aria-label="View the full set: Wireless Earbuds Listing Design (8 images)">
+          <span class="cover-img"><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="10" width="800" height="800" decoding="async" alt="Black wireless earbuds in LED charging case main listing image thumbnail" /><span class="cover-badge">8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Wireless Earbuds Listing Design</b><small>Electronics · 8 images</small></span>
+        </button>
+        <button class="cover-card" type="button" data-cover-project="phonecase" data-category="electronics" aria-label="View the full set: Magnetic Phone Case Listing Design (8 images)">
+          <span class="cover-img"><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="11" width="800" height="800" decoding="async" alt="Navy magnetic phone case main listing image thumbnail" /><span class="cover-badge">8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Magnetic Phone Case Listing Design</b><small>Electronics · 8 images</small></span>
+        </button>
+        <button class="cover-card" type="button" data-cover-project="magnesium" data-category="skincare" aria-label="View the full set: Magnesium Supplement Listing Design (8 images)">
+          <span class="cover-img"><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="12" width="800" height="800" decoding="async" alt="Green magnesium supplement bottle main listing image thumbnail" /><span class="cover-badge">8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Magnesium Supplement Listing Design</b><small>Health & Medical · 8 images</small></span>
+        </button>
+        <button class="cover-card" type="button" data-cover-project="coffee" data-category="other" aria-label="View the full set: Iced Coffee Listing Design (8 images)">
+          <span class="cover-img"><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="13" width="800" height="800" decoding="async" alt="Black coffee concentrate pump bottle main listing image thumbnail" /><span class="cover-badge">8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Iced Coffee Listing Design</b><small>Food & Drink · 8 images</small></span>
+        </button>
+        <button class="cover-card" type="button" data-cover-project="petcarespray" data-category="skincare" aria-label="View the full set: Pet Care Spray Listing Design (8 images)">
+          <span class="cover-img"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="14" width="800" height="800" loading="lazy" decoding="async" alt="Orange flea and tick spray bottle for dogs main listing image thumbnail" /><span class="cover-badge">8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Pet Care Spray Listing Design</b><small>Pet Care · 8 images</small></span>
+        </button>
+        <button class="cover-card" type="button" data-cover-project="instantcoffee" data-category="other" aria-label="View the full set: Instant Coffee Listing Design (8 images)">
+          <span class="cover-img"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="15" width="800" height="800" loading="lazy" decoding="async" alt="Glass jar of instant coffee main listing image thumbnail" /><span class="cover-badge">8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Instant Coffee Listing Design</b><small>Food & Drink · 8 images</small></span>
+        </button>
+        <button class="cover-card" type="button" data-cover-project="magnesiumglycinate" data-category="skincare" aria-label="View the full set: Magnesium Glycinate Listing Design (8 images)">
+          <span class="cover-img"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Crect width=%22800%22 height=%22800%22 fill=%22%23f3efe9%22/%3E%3C/svg%3E" data-img-token="16" width="800" height="800" loading="lazy" decoding="async" alt="White magnesium glycinate supplement bottle main listing image thumbnail" /><span class="cover-badge">8 images</span><span class="cover-view" aria-hidden="true">View set</span></span>
+          <span class="cover-cap"><b>Magnesium Glycinate Listing Design</b><small>Health & Medical · 8 images</small></span>
+        </button>
+      </div>
+
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-headphones" aria-labelledby="ptab-headphones">
         <div class="project-head">
           <div>
             <h3>Headphone listing design</h3>
@@ -695,7 +738,7 @@ img{background:#f3efe9}
           </button>
         </div>
       </div>
-      <div class="project-panel" role="tabpanel" id="ppanel-powerbank" aria-labelledby="ptab-powerbank" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-powerbank" aria-labelledby="ptab-powerbank">
         <div class="project-head">
           <div>
             <h3>Magnetic power bank listing design</h3>
@@ -771,7 +814,7 @@ img{background:#f3efe9}
         </div>
       </div>
 
-      <div class="project-panel" role="tabpanel" id="ppanel-sunscreen" aria-labelledby="ptab-sunscreen" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-sunscreen" aria-labelledby="ptab-sunscreen">
         <div class="project-head">
           <div>
             <h3>Sunscreen face stick listing design</h3>
@@ -848,7 +891,7 @@ img{background:#f3efe9}
       </div>
 
 
-      <div class="project-panel" role="tabpanel" id="ppanel-sunscreencream" aria-labelledby="ptab-sunscreencream" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-sunscreencream" aria-labelledby="ptab-sunscreencream">
         <div class="project-head">
           <div>
             <h3>Sunscreen cream listing design</h3>
@@ -917,7 +960,7 @@ img{background:#f3efe9}
       </div>
 
 
-      <div class="project-panel" role="tabpanel" id="ppanel-earbuds" aria-labelledby="ptab-earbuds" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-earbuds" aria-labelledby="ptab-earbuds">
         <div class="project-head">
           <div>
             <h3>Wireless earbuds listing design</h3>
@@ -994,7 +1037,7 @@ img{background:#f3efe9}
       </div>
 
 
-      <div class="project-panel" role="tabpanel" id="ppanel-phonecase" aria-labelledby="ptab-phonecase" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-phonecase" aria-labelledby="ptab-phonecase">
         <div class="project-head">
           <div>
             <h3>Magnetic phone case listing design</h3>
@@ -1071,7 +1114,7 @@ img{background:#f3efe9}
       </div>
 
 
-      <div class="project-panel" role="tabpanel" id="ppanel-magnesium" aria-labelledby="ptab-magnesium" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-magnesium" aria-labelledby="ptab-magnesium">
         <div class="project-head">
           <div>
             <h3>Magnesium supplement listing design</h3>
@@ -1148,7 +1191,7 @@ img{background:#f3efe9}
       </div>
 
 
-      <div class="project-panel" role="tabpanel" id="ppanel-coffee" aria-labelledby="ptab-coffee" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-coffee" aria-labelledby="ptab-coffee">
         <div class="project-head">
           <div>
             <h3>Iced coffee listing design</h3>
@@ -1225,7 +1268,7 @@ img{background:#f3efe9}
       </div>
 
 
-      <div class="project-panel" role="tabpanel" id="ppanel-petcarespray" aria-labelledby="ptab-petcarespray" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-petcarespray" aria-labelledby="ptab-petcarespray">
         <div class="project-head">
           <div>
             <h3>Pet care spray listing design</h3>
@@ -1302,7 +1345,7 @@ img{background:#f3efe9}
       </div>
 
 
-      <div class="project-panel" role="tabpanel" id="ppanel-instantcoffee" aria-labelledby="ptab-instantcoffee" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-instantcoffee" aria-labelledby="ptab-instantcoffee">
         <div class="project-head">
           <div>
             <h3>Instant coffee listing design</h3>
@@ -1378,7 +1421,7 @@ img{background:#f3efe9}
         </div>
       </div>
 
-      <div class="project-panel" role="tabpanel" id="ppanel-magnesiumglycinate" aria-labelledby="ptab-magnesiumglycinate" hidden>
+      <div class="project-panel portfolio-data" hidden aria-hidden="true" data-panel role="tabpanel" id="ppanel-magnesiumglycinate" aria-labelledby="ptab-magnesiumglycinate">
         <div class="project-head">
           <div>
             <h3>Magnesium glycinate listing design</h3>
@@ -1645,16 +1688,21 @@ img{background:#f3efe9}
 (function(){
   "use strict";
 
-  /* ----- Portfolio project tabs ----- */
-  var projectTabs = document.querySelectorAll("[data-project-tab]");
-  projectTabs.forEach(function(tab){
-    tab.addEventListener("click", function(){
-      projectTabs.forEach(function(t){
-        var active = t === tab;
-        t.setAttribute("aria-selected", String(active));
-        var panel = document.getElementById(t.getAttribute("aria-controls"));
-        if (panel) panel.hidden = !active;
+  /* ----- Portfolio filters + cover cards ----- */
+  var filterPills = document.querySelectorAll("[data-filter]");
+  filterPills.forEach(function(pill){
+    pill.addEventListener("click", function(){
+      filterPills.forEach(function(p){ p.setAttribute("aria-pressed", String(p === pill)); });
+      var f = pill.dataset.filter;
+      document.querySelectorAll("[data-cover-project]").forEach(function(card){
+        card.hidden = !(f === "all" || card.dataset.category === f);
       });
+    });
+  });
+  document.querySelectorAll("[data-cover-project]").forEach(function(card){
+    card.addEventListener("click", function(){
+      var first = document.querySelector('.work[data-project="' + card.dataset.coverProject + '"]');
+      if (first) first.click();
     });
   });
 
@@ -1758,15 +1806,17 @@ img{background:#f3efe9}
  var coreDone=false;
  function loadCore(){ if(coreDone) return; coreDone=true; load('thumbs-core.js'); }
  function loadProjectThumbs(p){ if(p) load('thumbs-'+p+'.js'); }
- function activeProject(){ var a=document.querySelector('[data-project-tab][aria-selected="true"]'); return a?a.dataset.projectTab:'headphones'; }
+ function activeProject(){ return 'headphones'; }
  // Load below-fold thumbs when approaching, or shortly after load
  if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){loadCore();loadProjectThumbs(activeProject());io.disconnect();}});},{rootMargin:'900px'});
   ['why','portfolio'].forEach(function(id){var el=document.getElementById(id); if(el) io.observe(el);});
  }
  window.addEventListener('load',function(){ setTimeout(function(){loadCore();loadProjectThumbs(activeProject());},1400); });
- document.querySelectorAll('[data-project-tab]').forEach(function(tab){
-  tab.addEventListener('click',function(){loadCore();loadProjectThumbs(tab.dataset.projectTab);});
+ document.querySelectorAll('[data-cover-project]').forEach(function(card){
+  var preloadFull=function(){load('full-'+card.dataset.coverProject+'.js');};
+  card.addEventListener('pointerenter',preloadFull,{once:true});
+  card.addEventListener('pointerdown',preloadFull);
  });
  document.querySelectorAll('.work').forEach(function(work){
   var preload=function(){load('full-'+work.dataset.project+'.js');};
