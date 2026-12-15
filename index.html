@@ -715,6 +715,87 @@ html{overflow-x:clip}
  .motion .reveal-item{opacity:1;transform:none;transition:none}
 }
 
+
+/* ===== PORTFOLIO MOTION v3 (original) — same lively style as hero, everywhere
+   in the portfolio: every cover card floats continuously, images pan/zoom,
+   shine sweeps, badges bob, and two scrolling image rows run under the grid.
+   Float uses the independent translate/rotate properties so it composes with
+   the hover-tilt transform instead of fighting it. No new visible text. */
+#portfolio{position:relative;isolation:isolate}
+#portfolio::before,#portfolio::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;will-change:transform}
+#portfolio::before{width:520px;height:520px;left:-190px;top:6%;background:radial-gradient(circle at 35% 35%,rgba(20,184,166,.40),rgba(15,118,110,.14) 55%,transparent 72%);animation:blobA 12s ease-in-out infinite alternate}
+#portfolio::after{width:560px;height:560px;right:-210px;bottom:2%;background:radial-gradient(circle at 60% 40%,rgba(245,158,11,.34),rgba(20,184,166,.16) 52%,transparent 72%);animation:blobB 14s ease-in-out infinite alternate}
+.featured-grid,.cover-grid{perspective:1200px}
+/* Every portfolio card floats, all the time, staggered */
+#portfolio .cover-card{animation:pfFloat 4.8s ease-in-out infinite;will-change:translate,rotate}
+#portfolio .cover-card:nth-child(2){animation-delay:-.8s}
+#portfolio .cover-card:nth-child(3){animation-delay:-1.6s}
+#portfolio .cover-card:nth-child(4){animation-delay:-2.4s}
+#portfolio .cover-card:nth-child(5){animation-delay:-3.2s}
+#portfolio .cover-card:nth-child(6){animation-delay:-.4s}
+#portfolio .cover-card:nth-child(7){animation-delay:-1.2s}
+#portfolio .cover-card:nth-child(8){animation-delay:-2s}
+#portfolio .cover-grid .cover-card:nth-child(even){animation-name:pfFloatAlt}
+@keyframes pfFloat{0%,100%{translate:0 11px;rotate:-.85deg}50%{translate:0 -15px;rotate:.85deg}}
+@keyframes pfFloatAlt{0%,100%{translate:0 -13px;rotate:.8deg}50%{translate:0 12px;rotate:-.8deg}}
+#portfolio .cover-card:hover,#portfolio .cover-card:focus-visible{box-shadow:0 30px 60px rgba(11,79,74,.24)}
+/* Stronger, clearly visible image pan/zoom in every card */
+#portfolio .cover-img img{animation:pfPan 6.5s ease-in-out infinite alternate}
+#portfolio .cover-card:nth-child(even) .cover-img img{animation-direction:alternate-reverse;animation-delay:-3.2s}
+#portfolio .cover-card:nth-child(3n) .cover-img img{animation-name:pfPanDiag}
+@keyframes pfPan{from{transform:scale(1.06) translate(-2.4%,-1.6%)}to{transform:scale(1.19) translate(2.4%,1.8%)}}
+@keyframes pfPanDiag{from{transform:scale(1.17) translate(2.2%,-2%) rotate(.7deg)}to{transform:scale(1.06) translate(-2.2%,2%) rotate(-.7deg)}}
+#portfolio .cover-card:hover .cover-img img,#portfolio .cover-card:focus-visible .cover-img img{animation:none;transform:scale(1.16) rotate(.8deg)}
+/* Looping shine sweep across every cover image */
+#portfolio .cover-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.34) 50%,transparent 68%);transform:translateX(-115%);animation:pfShine 4.4s ease-in-out infinite}
+#portfolio .cover-card:nth-child(2) .cover-img::after{animation-delay:-1.1s}
+#portfolio .cover-card:nth-child(3) .cover-img::after{animation-delay:-2.2s}
+#portfolio .cover-card:nth-child(4) .cover-img::after{animation-delay:-3.3s}
+#portfolio .cover-card:nth-child(5) .cover-img::after{animation-delay:-.55s}
+#portfolio .cover-card:nth-child(6) .cover-img::after{animation-delay:-1.65s}
+#portfolio .cover-card:nth-child(7) .cover-img::after{animation-delay:-2.75s}
+#portfolio .cover-card:nth-child(8) .cover-img::after{animation-delay:-3.85s}
+@keyframes pfShine{0%{transform:translateX(-115%)}55%,100%{transform:translateX(115%)}}
+/* Badges, captions and filter pills keep moving too */
+#portfolio .cover-badge{animation:pfBadge 2.7s ease-in-out infinite}
+#portfolio .cover-card:nth-child(even) .cover-badge{animation-delay:-1.35s}
+@keyframes pfBadge{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}50%{transform:translateY(-7px) rotate(2deg) scale(1.06)}}
+#portfolio .cover-view{animation:pfView 2.2s ease-in-out infinite}
+@keyframes pfView{0%,100%{scale:1}50%{scale:1.09}}
+#portfolio .cover-cap b{animation:pfCap 4.8s ease-in-out infinite}
+#portfolio .cover-card:nth-child(even) .cover-cap b{animation-delay:-2.4s}
+@keyframes pfCap{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+#portfolio .filter-pill{animation:chipFloat 4.2s ease-in-out infinite}
+#portfolio .filter-pill:nth-child(2){animation-delay:-1.4s}
+#portfolio .filter-pill:nth-child(3){animation-delay:-2.8s}
+/* Two scrolling image rows under the portfolio grid (decorative clones) */
+.pf-marquee{margin-top:38px;overflow:hidden;border-radius:26px;padding:18px 0;background:linear-gradient(92deg,var(--brand-dark),var(--brand) 45%,#0d9488 70%,var(--brand-dark));background-size:220% 100%;animation:bandFlow 7s ease-in-out infinite alternate;box-shadow:0 26px 54px rgba(11,79,74,.26)}
+.pf-marquee-row{overflow:hidden}
+.pf-marquee-row+.pf-marquee-row{margin-top:14px}
+.pf-marquee-track{display:flex;width:max-content;animation:marqueeMove 30s linear infinite;will-change:transform}
+.pf-marquee-row.rev .pf-marquee-track{animation:pfMarqueeRev 34s linear infinite}
+@keyframes pfMarqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.pf-marquee:hover .pf-marquee-track,.pf-marquee.paused .pf-marquee-track{animation-play-state:paused}
+.pf-marquee-set{display:flex;gap:14px;padding-right:14px}
+.pf-marquee-set img{width:150px;height:150px;object-fit:cover;border-radius:16px;border:4px solid rgba(255,255,255,.92);box-shadow:0 14px 30px rgba(0,0,0,.28);animation:marqueeBob 3.4s ease-in-out infinite alternate}
+.pf-marquee-set img:nth-child(even){animation-delay:-1.7s}
+@media (max-width:760px){
+ #portfolio::before{width:320px;height:320px;left:-160px}
+ #portfolio::after{width:340px;height:340px;right:-170px}
+ @keyframes pfFloat{0%,100%{translate:0 7px;rotate:-.6deg}50%{translate:0 -10px;rotate:.6deg}}
+ @keyframes pfFloatAlt{0%,100%{translate:0 -9px;rotate:.55deg}50%{translate:0 8px;rotate:-.55deg}}
+ .pf-marquee-set img{width:104px;height:104px;border-radius:12px}
+ .pf-marquee-track{animation-duration:21s}
+ .pf-marquee-row.rev .pf-marquee-track{animation-duration:24s}
+}
+@media (prefers-reduced-motion:reduce){
+ #portfolio::before,#portfolio::after,#portfolio .cover-card,#portfolio .cover-img img,
+ #portfolio .cover-img::after,#portfolio .cover-badge,#portfolio .cover-view,
+ #portfolio .cover-cap b,#portfolio .filter-pill,.pf-marquee,.pf-marquee-track,
+ .pf-marquee-set img{animation:none!important}
+ #portfolio .cover-card{translate:none;rotate:none}
+}
+
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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" /><script async src="https://www.googletagmanager.com/gtag/js?id=G-245YF29TE5"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-245YF29TE5');</script><script>/* Motion opt-in: only hide-then-reveal when JS runs and motion is welcome */
 (function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');}}catch(e){}})();
@@ -2178,6 +2259,86 @@ html{overflow-x:clip}
   /* Hover tilt on cards (fine pointers only; click behaviour unchanged) */
   if(window.matchMedia('(pointer: fine)').matches){
     document.querySelectorAll('.services .card,.cover-grid .cover-card,.process .step').forEach(function(el){
+      el.classList.add('tilt');
+      el.addEventListener('pointermove',function(e){
+        var r=el.getBoundingClientRect();
+        var rx=((e.clientY-r.top)/r.height-0.5)*-9;
+        var ry=((e.clientX-r.left)/r.width-0.5)*11;
+        el.style.transition='transform .12s ease-out';
+        el.style.transform='perspective(820px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-8px) scale(1.02)';
+      },{passive:true});
+      el.addEventListener('pointerleave',function(){
+        el.style.transition='transform .45s cubic-bezier(.22,1,.36,1)';
+        el.style.transform='';
+      });
+    });
+  }
+})();
+</script>
+
+<script>
+/* PORTFOLIO MOTION v3 (original): two scrolling image rows under the
+   portfolio grid, cloned from Sir's own cover images (decorative,
+   aria-hidden, no new visible text), plus hover tilt on featured cards.
+   Respects reduced motion; click/filter/lightbox behaviour unchanged. */
+(function(){
+  var reduced=false;
+  try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  if(reduced) return;
+  var grid=document.querySelector('#portfolio .cover-grid');
+  var covers=Array.prototype.slice.call(document.querySelectorAll('#portfolio .cover-card .cover-img img'));
+  if(grid && covers.length){
+    var pairs=[]; /* [clone, original] to sync real image src when thumbs load */
+    function makeRow(reverse){
+      var row=document.createElement('div');
+      row.className='pf-marquee-row'+(reverse?' rev':'');
+      var track=document.createElement('div'); track.className='pf-marquee-track';
+      var list=reverse?covers.slice().reverse():covers;
+      for(var set=0;set<2;set++){
+        var group=document.createElement('div'); group.className='pf-marquee-set';
+        list.forEach(function(orig){
+          var im=document.createElement('img');
+          im.alt=''; im.width=400; im.height=400; im.loading='lazy'; im.decoding='async';
+          var tok=orig.getAttribute('data-img-token');
+          if(tok && window.__IMGS && window.__IMGS[+tok]) im.src=window.__IMGS[+tok];
+          else { im.src=orig.getAttribute('src'); if(tok) im.setAttribute('data-img-token',tok); }
+          pairs.push([im,orig]);
+          group.appendChild(im);
+        });
+        track.appendChild(group);
+      }
+      row.appendChild(track);
+      return row;
+    }
+    var strip=document.createElement('div');
+    strip.className='pf-marquee'; strip.setAttribute('aria-hidden','true');
+    strip.appendChild(makeRow(false));
+    strip.appendChild(makeRow(true));
+    grid.parentNode.insertBefore(strip, grid.nextSibling);
+    /* Sync clone srcs once the real thumbnails replace the placeholders */
+    var tries=0;
+    var sync=setInterval(function(){
+      tries++;
+      var pending=0;
+      pairs.forEach(function(pr){
+        var real=pr[1].getAttribute('src');
+        if(real && real.indexOf('data:image/svg')!==0){
+          if(pr[0].getAttribute('src')!==real) pr[0].src=real;
+          pr[0].removeAttribute('data-img-token');
+        } else pending++;
+      });
+      if(!pending || tries>40) clearInterval(sync);
+    },500);
+    /* Pause rows while off-screen (saves battery/CPU) */
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ strip.classList.toggle('paused', !e.isIntersecting); });
+      },{rootMargin:'120px'}).observe(strip);
+    }
+  }
+  /* Hover tilt on featured cards too (cover-grid already has it) */
+  if(window.matchMedia('(pointer: fine)').matches){
+    document.querySelectorAll('#portfolio .featured-grid .cover-card').forEach(function(el){
       el.classList.add('tilt');
       el.addEventListener('pointermove',function(e){
         var r=el.getBoundingClientRect();
