@@ -2,8 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://saykatmondal141-sudo.github.io/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://saykatmondal141-sudo.github.io/pricing/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://saykatmondal141-sudo.github.io/bol-com-listing-images/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://saykatmondal141-sudo.github.io/nl/bol-com-productafbeeldingen/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
