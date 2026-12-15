@@ -811,28 +811,31 @@ html{overflow-x:clip}
  .cycle-stack .h-line.is-main{opacity:1}
 }
 
-/* ===== v5: tall-card auto-scroll for all 11 portfolio projects =====
-   Like the reference video: a tall rounded card, the project's own
-   listing images stacked vertically inside, scrolling upward in a
-   seamless loop to reveal the full set. Original implementation. */
-#portfolio .cover-img.tall-scroll{aspect-ratio:3/4;border-radius:20px 20px 0 0;background:#0b2e2a}
-#portfolio .tall-track{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;will-change:transform;animation:tallScroll var(--tall-dur,20s) linear infinite;animation-delay:var(--tall-delay,0s)}
-@keyframes tallScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+/* ===== v9: tall-card HOVER scroll for all 11 portfolio projects =====
+   Reference-site behaviour (Sir's correction): each card sits STILL
+   showing its first design; putting the mouse over a card scrolls the
+   design inside DOWNWARD through the whole set to the last image and
+   holds there; taking the mouse away smoothly returns to the top.
+   Keyboard focus does the same. Original implementation. */
+#portfolio .cover-img.tall-scroll{aspect-ratio:3/4;border-radius:20px 20px 0 0;background:#0b2e2a;container-type:size}
+#portfolio .tall-track{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;will-change:transform;transform:translateY(0);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
 #portfolio .tall-track img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;flex:0 0 auto;animation:none!important;transform:none!important}
-#portfolio .cover-card:hover .tall-track,#portfolio .cover-card:focus-visible .tall-track{animation-play-state:paused}
-#portfolio .cover-img.tall-scroll.paused .tall-track{animation-play-state:paused}
+@media (hover:hover){
+ #portfolio .cover-card:hover .tall-track{transition-duration:var(--tall-dur,7.2s);transition-timing-function:ease-in-out;transform:translateY(var(--tall-shift,-82.7%));transform:translateY(calc(-100% + 100cqh))}
+}
+#portfolio .cover-card:focus-visible .tall-track{transition-duration:var(--tall-dur,7.2s);transition-timing-function:ease-in-out;transform:translateY(var(--tall-shift,-82.7%));transform:translateY(calc(-100% + 100cqh))}
 #portfolio .cover-img.tall-scroll::before{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(6,35,31,.38))}
 @media (max-width:760px){
  #portfolio .cover-img.tall-scroll{aspect-ratio:4/5;border-radius:14px 14px 0 0}
 }
 @media (prefers-reduced-motion:reduce){
- #portfolio .tall-track{animation:none!important}
+ #portfolio .tall-track{transition:none!important;transform:none!important}
 }
 
 /* ===== v6: portfolio as one horizontal row of tall cards =====
    Screenshot style: dark band, tall rounded cards side by side in a
    single row (neighbours peeking), each card's own design scrolling
-   upward inside, name bottom-left + category pill bottom-right.
+   downward inside on hover, name bottom-left + category pill bottom-right.
    Original implementation, Sir's images only. */
 #portfolio{background:radial-gradient(900px 520px at 12% 0%,rgba(20,184,166,.22),transparent 60%),radial-gradient(800px 520px at 92% 100%,rgba(245,158,11,.16),transparent 60%),linear-gradient(180deg,#071512,#0b2e2a 55%,#071512);color:#fff;overflow:hidden}
 #portfolio .eyebrow{color:#5eead4}
@@ -2351,11 +2354,14 @@ html{overflow-x:clip}
 
 
 <script>
-/* TALL-CARD AUTO-SCROLL v5 (original): every one of the 11 portfolio
+/* TALL-CARD HOVER-SCROLL v9 (original): every one of the 11 portfolio
    cover cards becomes a tall card whose own listing images stack
-   vertically and scroll upward in a seamless loop (reference-video
-   style). Uses only Sir's existing project images; click/filter/
-   lightbox behaviour unchanged. Respects reduced motion. */
+   vertically, still at the top; on mouse hover / keyboard focus the
+   stack scrolls downward through the full set to the last image and
+   holds, and on leave it returns to the top (reference-site style,
+   Sir's correction). Uses only Sir's existing project images;
+   click/filter/lightbox behaviour unchanged. Reduced motion: no
+   stack is built, the cover image shows and the lightbox still works. */
 (function(){
   var reduced=false;
   try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
@@ -2373,10 +2379,13 @@ html{overflow-x:clip}
     cover.classList.add('tall-scroll');
     var track=document.createElement('span');
     track.className='tall-track'; track.setAttribute('aria-hidden','true');
-    track.style.setProperty('--tall-dur',(works.length*2.6)+'s');
-    track.style.setProperty('--tall-delay',(-ci*2.35)+'s');
-    for(var set=0;set<2;set++){
-      works.forEach(function(orig){
+    /* Hover travel: full set over ~0.9s per image (8 images = 7.2s,
+       7 images = 6.3s), ease-in-out, then hold on the last image.
+       --tall-shift is the fallback end position for browsers without
+       container-query units (card height is 4.15/3 of its width). */
+    track.style.setProperty('--tall-dur',(works.length*0.9)+'s');
+    track.style.setProperty('--tall-shift',(-(works.length-4.15/3)/works.length*100).toFixed(2)+'%');
+    works.forEach(function(orig){
         var im=document.createElement('img');
         im.alt=''; im.width=800; im.height=800; im.loading='lazy'; im.decoding='async';
         var tok=orig.getAttribute('data-img-token');
@@ -2384,9 +2393,8 @@ html{overflow-x:clip}
         if(tok && window.__IMGS && window.__IMGS[+tok]) im.src=window.__IMGS[+tok];
         else if(src && src.indexOf('data:image/svg')!==0) im.src=src;
         else { im.src=src||''; if(tok) im.setAttribute('data-img-token',tok); }
-        track.appendChild(im);
-      });
-    }
+      track.appendChild(im);
+    });
     cover.insertBefore(track, cover.firstChild);
     if(coverImg) coverImg.style.display='none';
   });
@@ -2416,10 +2424,6 @@ html{overflow-x:clip}
     new IntersectionObserver(function(es,io){
       es.forEach(function(e){ if(e.isIntersecting){ loadThumbs(); io.disconnect(); } });
     },{rootMargin:'900px'}).observe(section);
-    var po=new IntersectionObserver(function(es){
-      es.forEach(function(e){ e.target.classList.toggle('paused',!e.isIntersecting); });
-    },{rootMargin:'80px'});
-    document.querySelectorAll('#portfolio .cover-img.tall-scroll').forEach(function(el){ po.observe(el); });
   } else {
     loadThumbs();
   }
@@ -2430,7 +2434,9 @@ html{overflow-x:clip}
 /* PORTFOLIO ROW v8 (original): the whole row of 11 tall cards slowly
    auto-moves sideways like the reference video, looping seamlessly
    (the set is cloned once, aria-hidden, for the wrap). Inner designs
-   keep scrolling upward. Pauses on hover, touch, drag, keyboard focus,
+   scroll downward only while a card is hovered/focused, and the row
+   pauses on hover so the card stays under the mouse. Also pauses on
+   touch, drag, keyboard focus,
    when off-screen, and while a category filter is active ('All'
    resumes). A real drag suppresses the card click so the lightbox
    only opens on a tap/click. Reduced motion: no auto movement. */
@@ -2455,7 +2461,7 @@ html{overflow-x:clip}
       clones.push(c);
     });
     row.classList.add('auto-row');
-    row.setAttribute('aria-label','All 11 portfolio sets in a slowly moving row. Hover, touch or drag to pause, tap a card to view the full set.');
+    row.setAttribute('aria-label','All 11 portfolio sets in a slowly moving row. Hover a card to scroll through its designs, touch or drag to pause, tap a card to view the full set.');
   }
   var SPEED=58; /* px per second: clearly visible, ~60s full loop */
   var setWidth=0, filterAll=true, inView=true;
