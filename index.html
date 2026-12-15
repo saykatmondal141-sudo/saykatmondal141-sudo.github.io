@@ -1155,8 +1155,36 @@ body.sticky-dismissed .sticky-bar{display:none}
  #portfolio .cover-badge,#portfolio .cover-cap{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
 </style>
-<style id="lang-tap-style">.lang-tap{position:relative}.lang-tap summary{list-style:none;cursor:pointer;font-weight:700;font-size:.93rem;color:var(--muted);padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}.lang-tap summary::-webkit-details-marker{display:none}.lang-tap summary::after{content:"▾";margin-left:5px;font-size:.75em}.lang-tap .lang-list{position:absolute;top:calc(100% + 6px);left:0;z-index:60;background:#fff;border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:6px;min-width:150px}.lang-tap .lang-list a{display:flex;padding:10px 12px;white-space:nowrap}</style></head>
+<style id="lang-menu-fix">
+.lang-wrap{position:relative;display:inline-block}
+.lang-btn{appearance:none;border:0;background:transparent;font:inherit;font-weight:800;font-size:.95rem;color:var(--muted,#444);padding:12px 12px;border-radius:999px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.lang-btn:hover,.lang-btn:focus-visible{color:var(--brand,#0b4f4a);background:var(--brand-soft,#e6f2f0);outline:2px solid var(--brand,#0b4f4a);outline-offset:2px}
+.lang-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:9998;background:#fff;border:2px solid var(--brand,#0b4f4a);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:8px;min-width:170px;display:block}
+.lang-menu[hidden]{display:none!important}
+.lang-menu a{display:flex!important;align-items:center;min-height:44px;padding:10px 14px!important;white-space:nowrap;border-radius:10px;color:#0b4f4a!important;background:#eef6f5;margin:4px 0;font-weight:800}
+.lang-menu a:hover{background:#0b4f4a;color:#fff!important}
+.lang-menu a::after{display:none!important}
+#lang-popup{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;width:min(92vw,430px);background:#fff;border:3px solid #0b4f4a;border-radius:18px;box-shadow:0 22px 55px rgba(0,0,0,.32);padding:18px 18px 16px;text-align:center;font-family:inherit}
+#lang-popup[hidden]{display:none!important}
+#lang-popup p{margin:0 28px 12px;font-weight:800;font-size:1.05rem;color:#123}
+#lang-popup .lang-popup-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#lang-popup .lang-popup-btns a{display:inline-flex;align-items:center;justify-content:center;min-width:140px;min-height:48px;padding:12px 20px;border-radius:999px;background:#0b4f4a;color:#fff!important;text-decoration:none;font-weight:800;font-size:1rem}
+#lang-popup .lang-popup-btns a:last-child{background:#fff;color:#0b4f4a!important;border:2px solid #0b4f4a}
+#lang-popup-close{position:absolute;top:6px;right:8px;width:40px;height:40px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#333}
+@media(max-width:760px){
+ .nav-links{display:flex!important;margin-left:auto;flex-wrap:nowrap;gap:0}
+ .nav-links>a{display:none!important}
+ .lang-btn{padding:12px 9px;font-size:.92rem}
+ .lang-menu{left:auto;right:0}
+ #lang-popup{top:76px}
+}
+</style></head>
 <body>
+<div id="lang-popup" role="dialog" aria-label="Choose your language / Kies uw taal">
+<button id="lang-popup-close" type="button" aria-label="Close">&times;</button>
+<p>Choose your language<br>Kies uw taal</p>
+<div class="lang-popup-btns"><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></div>
+</div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -1167,7 +1195,7 @@ body.sticky-dismissed .sticky-bar{display:none}
     <nav class="nav-links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#portfolio">Portfolio</a>
-      <details class="lang-tap"><summary>Amazon</summary><span class="lang-list"><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></span></details><details class="lang-tap"><summary>bol.com</summary><span class="lang-list"><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></span></details>
+      <span class="lang-wrap"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">Amazon &#9662;</button><span class="lang-menu" hidden><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></span></span><span class="lang-wrap"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">bol.com &#9662;</button><span class="lang-menu" hidden><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></span></span>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -2971,5 +2999,30 @@ body.sticky-dismissed .sticky-bar{display:none}
   });
 })();
 </script>
-</body>
+<script id="lang-menu-js">
+(function(){
+ var popup=document.getElementById('lang-popup');
+ var close=document.getElementById('lang-popup-close');
+ if(close&&popup){close.addEventListener('click',function(){popup.hidden=true;});}
+ document.querySelectorAll('.lang-wrap').forEach(function(wrap){
+  var btn=wrap.querySelector('.lang-btn'),menu=wrap.querySelector('.lang-menu');
+  if(!btn||!menu)return;
+  btn.addEventListener('click',function(e){
+   e.stopPropagation();
+   var willOpen=menu.hidden;
+   document.querySelectorAll('.lang-menu').forEach(function(m){m.hidden=true;});
+   document.querySelectorAll('.lang-btn').forEach(function(b){b.setAttribute('aria-expanded','false');});
+   menu.hidden=!willOpen;
+   btn.setAttribute('aria-expanded',willOpen?'true':'false');
+  });
+  menu.addEventListener('click',function(e){e.stopPropagation();});
+ });
+ document.addEventListener('click',function(){
+  document.querySelectorAll('.lang-menu').forEach(function(m){m.hidden=true;});
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){document.querySelectorAll('.lang-menu').forEach(function(m){m.hidden=true;});if(popup)popup.hidden=true;}
+ });
+})();
+</script></body>
 </html>
