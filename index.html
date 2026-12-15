@@ -787,18 +787,18 @@ html{overflow-x:clip}
    value headline) and nothing below jumps between phrases. */
 .hero h1.hero-cycle{max-width:23ch;margin:24px auto 20px}
 .cycle-stack{display:grid}
-.cycle-stack .h-line{grid-area:1/1;align-self:center;opacity:0;will-change:transform,opacity,clip-path;animation:hCycle 16s cubic-bezier(.22,1,.36,1) infinite}
+.cycle-stack .h-line{grid-area:1/1;align-self:center;opacity:0;will-change:transform,opacity,clip-path;animation:hCycle 12s cubic-bezier(.22,1,.36,1) infinite}
 .cycle-stack .h-line.is-main{animation-name:hCycleMain}
 .cycle-stack .h-line.q{font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
 .cycle-stack .h-line.fix{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--brand)}
-.cycle-stack .h-line:nth-child(2){animation-delay:5.5s}
-.cycle-stack .h-line:nth-child(3){animation-delay:8.25s}
-.cycle-stack .h-line:nth-child(4){animation-delay:11s}
-.cycle-stack .h-line:nth-child(5){animation-delay:13.75s}
-/* Original headline: wipes in, holds longest (readable), wipes out */
-@keyframes hCycleMain{0%{opacity:0;transform:translateX(80px);clip-path:inset(0 0 0 100%)}3.125%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}31.25%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}34.375%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}100%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}}
-/* Question/fix phrases: wipe in from the right, hold, erase to the left */
-@keyframes hCycle{0%{opacity:0;transform:translateX(80px);clip-path:inset(0 0 0 100%)}3.125%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}14.0625%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}17.1875%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}100%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}}
+.cycle-stack .h-line:nth-child(2){animation-delay:3s}
+.cycle-stack .h-line:nth-child(3){animation-delay:5.25s}
+.cycle-stack .h-line:nth-child(4){animation-delay:7.5s}
+.cycle-stack .h-line:nth-child(5){animation-delay:9.75s}
+/* v12: original headline wipes in, holds briefly (readable, not lingering), wipes out — 3s slot in a 12s loop */
+@keyframes hCycleMain{0%{opacity:0;transform:translateX(80px);clip-path:inset(0 0 0 100%)}3.75%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}21.25%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}25%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}100%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}}
+/* Question/fix phrases: 2.25s slots — wipe in from the right, hold, erase to the left */
+@keyframes hCycle{0%{opacity:0;transform:translateX(80px);clip-path:inset(0 0 0 100%)}3.75%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}15%{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}18.75%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}100%{opacity:0;transform:translateX(-80px);clip-path:inset(0 100% 0 0)}}
 @media (max-width:760px){
  .hero{padding-top:116px}
  .swing-wrap{height:72px}
@@ -931,9 +931,9 @@ html{overflow-x:clip}
      and the 'sell more' accent shift teal -> green -> warm yellow
      over the 5.2s swing period (2.6s each way), clearly visible. */
   .cycle-stack .h-line.q{color:#332e2a}
-  .cycle-stack .h-line.fix{background:linear-gradient(92deg,#0b4f4a,#0f766e 30%,#16a34a 55%,#d97706 82%,#f59e0b);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:hCycle 16s cubic-bezier(.22,1,.36,1) infinite,fixColourSwing 2.6s ease-in-out infinite alternate}
-  .cycle-stack .h-line.fix:nth-child(3){animation-delay:8.25s,0s}
-  .cycle-stack .h-line.fix:nth-child(5){animation-delay:13.75s,0s}
+  .cycle-stack .h-line.fix{background:linear-gradient(92deg,#0b4f4a,#0f766e 30%,#16a34a 55%,#d97706 82%,#f59e0b);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:hCycle 12s cubic-bezier(.22,1,.36,1) infinite,fixColourSwing 2.6s ease-in-out infinite alternate}
+  .cycle-stack .h-line.fix:nth-child(3){animation-delay:5.25s,0s}
+  .cycle-stack .h-line.fix:nth-child(5){animation-delay:9.75s,0s}
   @keyframes fixColourSwing{from{background-position:0% 50%}to{background-position:100% 50%}}
   .hero h1 .hl{background:linear-gradient(92deg,#0b4f4a,#14b8a6 32%,#22c55e 58%,#f59e0b 88%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fixColourSwing 2.6s ease-in-out infinite alternate}
   .hero h1 .hl::after{background:linear-gradient(90deg,#0f766e,#22c55e,#f59e0b,#0f766e);background-size:280% 100%;animation:fixColourSwing 2.6s ease-in-out infinite alternate}
