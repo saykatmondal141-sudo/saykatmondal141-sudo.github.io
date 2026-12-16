@@ -198,18 +198,18 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
  .nav-links{display:flex!important;margin-left:auto;flex-wrap:nowrap;gap:0}
  .nav-links>a{display:none!important}
  .lang-btn{padding:12px 9px;font-size:.92rem}
- .lang-menu{left:auto;right:0}
+ .lang-menu{left:auto;right:0}.price-menu{min-width:250px}.price-menu-title{display:block;padding:8px 14px 4px;font-weight:900;color:#0b4f4a}.price-menu a{justify-content:space-between}
  #lang-popup{top:76px}
 }
 </style></head><body>
 <div id="lang-popup" role="dialog" aria-label="Choose your language / Kies uw taal">
 <button id="lang-popup-close" type="button" aria-label="Close">&times;</button>
 <p>Choose your language<br>Kies uw taal</p>
-<div class="lang-popup-btns"><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></div>
+<div class="lang-popup-btns"><a href="/" data-lang-choice="en">English</a><a href="/nl/bol-com-productafbeeldingen/" data-lang-choice="nl">Nederlands</a></div>
 </div>
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="/" aria-label="Brand Design Studio — home"><span class="brand-mark" aria-hidden="true">B</span><span>Brand Design Studio<small>Listing Design</small></span></a>
-<nav class="nav-links" aria-label="Main"><a href="/#services">Diensten</a><a href="/#portfolio">Portfolio</a><span class="lang-wrap"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">Amazon &#9662;</button><span class="lang-menu" hidden><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></span></span><span class="lang-wrap"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">bol.com &#9662;</button><span class="lang-menu" hidden><a href="/pricing/#packages">English</a><a href="/nl/bol-com-productafbeeldingen/#pakketten">Nederlands</a></span></span></nav></div></header>
+<nav class="nav-links" aria-label="Main"><a href="/#services">Diensten</a><a href="/#portfolio">Portfolio</a><span class="lang-wrap"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">Amazon &#9662;</button><span class="lang-menu price-menu" hidden><span class="price-menu-title">Amazon prices</span><a href="/pricing/#starter">Starter · 5 images · $150</a><a href="/pricing/#complete">Complete · 8 images · $170</a><a href="/pricing/#launch">Launch · 10 images + video · $250</a></span></span><span class="lang-wrap"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">bol.com &#9662;</button><span class="lang-menu price-menu" hidden><span class="price-menu-title">bol.com prices</span><a href="/pricing/#starter">Starter · 5 images · $150</a><a href="/pricing/#complete">Complete · 8 images · $170</a><a href="/pricing/#launch">Launch · 10 images + video · $250</a></span></span></nav></div></header>
 <main>
 <div class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › bol.com productafbeeldingen</div>
 <section class="hero"><div class="wrap">
@@ -293,7 +293,10 @@ document.querySelectorAll('[data-package]').forEach(function(a){a.addEventListen
 (function(){
  var popup=document.getElementById('lang-popup');
  var close=document.getElementById('lang-popup-close');
- if(close&&popup){close.addEventListener('click',function(){popup.hidden=true;});}
+ try{if(popup&&localStorage.getItem('bds-lang-choice'))popup.hidden=true;}catch(e){}
+ function rememberLang(v){try{localStorage.setItem('bds-lang-choice',v);}catch(e){}}
+ if(close&&popup){close.addEventListener('click',function(){rememberLang('closed');popup.hidden=true;});}
+ if(popup){popup.querySelectorAll('[data-lang-choice]').forEach(function(a){a.addEventListener('click',function(){rememberLang(a.getAttribute('data-lang-choice'));});});}
  document.querySelectorAll('.lang-wrap').forEach(function(wrap){
   var btn=wrap.querySelector('.lang-btn'),menu=wrap.querySelector('.lang-menu');
   if(!btn||!menu)return;
