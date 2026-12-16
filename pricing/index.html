@@ -177,9 +177,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 /* FBA-style pricing layout (style only; own words/prices) */
 .pkg-section{background:linear-gradient(180deg,#f7f5f2 0,#fff 78%);padding:84px 0 76px;scroll-margin-top:82px}
 .pkg-section .eyebrow{text-align:center;margin:0 auto 14px}
-.pkg-section h2{text-align:center;margin:0 auto;max-width:22ch;font-size:clamp(2.55rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em}.pkg-section h2 .accent{color:var(--brand);display:block}
+.pkg-section h1{text-align:center;margin:0 auto;max-width:22ch;font-size:clamp(2.55rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em}.pkg-section h1 .accent{color:var(--brand);display:block}
 .pkg-section .sub{text-align:center;margin:18px auto 0;max-width:42rem;line-height:1.65}
-@media(max-width:860px){.pkg-section{padding:56px 0 60px;scroll-margin-top:74px}.pkg-section h2{font-size:clamp(2.25rem,11vw,3rem)}.pkg-section .sub{margin-top:14px}}
+@media(max-width:860px){.pkg-section{padding:56px 0 60px;scroll-margin-top:74px}.pkg-section h1{font-size:clamp(2.25rem,11vw,3rem)}.pkg-section .sub{margin-top:14px}}
 .pkg-grid{gap:22px;padding-top:18px;margin-top:44px}
 .pkg-card{padding:0;overflow:hidden;border-radius:26px;border-color:#e3ddd5}
 .pkg-top{min-height:118px;padding:24px 28px;color:#fff;background:linear-gradient(135deg,#0b4f4a,#0f766e);display:flex;flex-direction:column;justify-content:flex-end;position:relative}
@@ -248,15 +248,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 @media(max-width:760px){.nav-links>a.market-link{padding:12px 9px;font-size:.92rem}}
 </style><style id="pkg-motion">
 /* Packages motion — matches homepage reveal style */
-.pkg-section h2.reveal,.pkg-section .sub.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
-.pkg-section h2.reveal.in,.pkg-section .sub.reveal.in{opacity:1;transform:translateY(0)}
+.pkg-section h1.reveal,.pkg-section .sub.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+.pkg-section h1.reveal.in,.pkg-section .sub.reveal.in{opacity:1;transform:translateY(0)}
 .pkg-card.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .3s ease;transition-delay:var(--d,0ms)}
 .pkg-card.reveal.in{opacity:1;transform:translateY(0)}
 .pkg-card.reveal.in:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand);transition-delay:0ms}
 @media(min-width:861px){.pkg-card.reveal.in.featured{transform:translateY(-14px)}.pkg-card.reveal.in.featured:hover{transform:translateY(-20px)}}
 .pkg-top{transition:filter .35s ease}.pkg-card:hover .pkg-top{filter:brightness(1.06)}
 .pkg-count{transition:transform .35s cubic-bezier(.22,1,.36,1)}.pkg-card:hover .pkg-count{transform:translateY(-2px)}
-@media(prefers-reduced-motion:reduce){.pkg-section h2.reveal,.pkg-section .sub.reveal,.pkg-card.reveal{opacity:1;transform:none;transition:none}.pkg-card.reveal.in:hover,.pkg-card.reveal.in.featured,.pkg-card.reveal.in.featured:hover{transform:none}.pkg-card:hover .pkg-count{transform:none}}
+@media(prefers-reduced-motion:reduce){.pkg-section h1.reveal,.pkg-section .sub.reveal,.pkg-card.reveal{opacity:1;transform:none;transition:none}.pkg-card.reveal.in:hover,.pkg-card.reveal.in.featured,.pkg-card.reveal.in.featured:hover{transform:none}.pkg-card:hover .pkg-count{transform:none}}
 </style></head><body>
 <div id="lang-popup" role="dialog" aria-label="Choose your language / Kies uw taal">
 <button id="lang-popup-close" type="button" aria-label="Close">&times;</button>
@@ -268,15 +268,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 <nav class="nav-links" aria-label="Main"><a href="/#services">Services</a><a href="/#portfolio">Portfolio</a><a class="market-link" href="#packages">Amazon</a><a class="market-link" href="/bol-com-listing-images/#packages">bol.com</a></nav></div></header>
 <main>
 <div class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Packages</div>
-<section class="hero"><div class="wrap">
-<h1>Amazon listing image design packages</h1>
-<p class="lede">Clear packages — 5, 8 or 10 listing images, designed in one clean, consistent style. Start with a free listing review, then choose the set that fits your product.</p>
-<div class="ctas"><a class="btn btn-brand" href="#packages">Choose a package</a>
-<a class="btn btn-line" href="mailto:saykatm176@gmail.com?subject=Free%20listing%20review&body=Hi%20Brand%20Design%20Studio%2C%5Cn%5CnPlease%20review%20my%20listing%3A%20%5Cn">Get a free listing review</a></div>
-</div></section>
 
 <section class="section alt pkg-section" id="packages"><div class="wrap">
-<h2 class="reveal">Packages tailored to <span class="accent">your needs</span></h2>
+<h1 class="reveal">Packages tailored to <span class="accent">your needs</span></h1>
 <p class="sub reveal" style="--d:90ms">Whether you are just getting started on Amazon or ready to refresh your existing listing, we have a simple image set built just for you.</p>
 <div class="pkg-grid">
 <article class="pkg-card reveal" id="starter" style="--d:0ms"><div class="pkg-top" data-pkg="starter"><span class="pkg-count">5<small>images</small></span></div><div class="pkg-body">
