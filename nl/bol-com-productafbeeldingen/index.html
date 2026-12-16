@@ -201,6 +201,11 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 .badge{z-index:2;background:#f59e0b;color:#1c1005;box-shadow:0 10px 24px rgba(245,158,11,.35)}
 @media(max-width:860px){.pkg-grid{gap:26px}.pkg-top{min-height:104px}.pkg-body{padding:24px}}
 
+.lang-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:14px;padding-left:14px;border-left:1px solid rgba(15,118,110,.25);font-size:.85rem;font-weight:700;white-space:nowrap}
+.lang-toggle a{padding:6px 2px!important;color:#6b7a76;text-decoration:none}
+.lang-toggle a.active{color:#0f766e;text-decoration:underline;text-underline-offset:4px}
+.lang-toggle span{color:#b7c4c0;font-weight:400}
+@media(max-width:760px){.lang-toggle{margin-left:8px;padding-left:8px;font-size:.8rem}}
 </style>
 <style id="lang-menu-fix">
 .lang-wrap{position:relative;display:inline-block}
@@ -211,32 +216,20 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 .lang-menu a{display:flex!important;align-items:center;min-height:44px;padding:10px 14px!important;white-space:nowrap;border-radius:10px;color:#0b4f4a!important;background:#eef6f5;margin:4px 0;font-weight:800}
 .lang-menu a:hover{background:#0b4f4a;color:#fff!important}
 .lang-menu a::after{display:none!important}
-#lang-popup{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;width:min(92vw,430px);background:#fff;border:3px solid #0b4f4a;border-radius:18px;box-shadow:0 22px 55px rgba(0,0,0,.32);padding:18px 18px 16px;text-align:center;font-family:inherit}
-#lang-popup[hidden]{display:none!important}
-#lang-popup p{margin:0 28px 12px;font-weight:800;font-size:1.05rem;color:#123}
-#lang-popup .lang-popup-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#lang-popup .lang-popup-btns a{display:inline-flex;align-items:center;justify-content:center;min-width:140px;min-height:48px;padding:12px 20px;border-radius:999px;background:#0b4f4a;color:#fff!important;text-decoration:none;font-weight:800;font-size:1rem}
-#lang-popup .lang-popup-btns a:last-child{background:#fff;color:#0b4f4a!important;border:2px solid #0b4f4a}
-#lang-popup-close{position:absolute;top:6px;right:8px;width:40px;height:40px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#333}
 @media(max-width:760px){
  .nav-links{display:flex!important;margin-left:auto;flex-wrap:nowrap;gap:0}
  .nav-links>a{display:none!important}
  .lang-btn{padding:12px 9px;font-size:.92rem}
  .lang-menu{left:auto;right:0}
- #lang-popup{top:76px}
-}
+ }
 .nav-links>a.market-link{display:inline-flex!important;align-items:center;font-weight:800;color:var(--brand,#0b4f4a);padding:12px 12px;border-radius:999px;min-height:44px;text-decoration:none}
 .nav-links>a.market-link:hover,.nav-links>a.market-link:focus-visible{background:var(--brand-soft,#e6f2f0);color:var(--brand,#0b4f4a)}
 @media(max-width:760px){.nav-links>a.market-link{padding:12px 9px;font-size:.92rem}}
 </style></head><body>
-<div id="lang-popup" role="dialog" aria-label="Choose your language / Kies uw taal">
-<button id="lang-popup-close" type="button" aria-label="Close">&times;</button>
-<p>Choose your language<br>Kies uw taal</p>
-<div class="lang-popup-btns"><a href="/" data-lang-choice="en">English</a><a href="/nl/bol-com-productafbeeldingen/" data-lang-choice="nl">Nederlands</a></div>
 </div>
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="/" aria-label="Brand Design Studio — home"><span class="brand-mark" aria-hidden="true">B</span><span>Brand Design Studio<small>Listing Design</small></span></a>
-<nav class="nav-links" aria-label="Main"><a href="/#services">Diensten</a><a href="/#portfolio">Portfolio</a><a class="market-link" href="/pricing/#packages">Amazon</a><a class="market-link" href="#pakketten">bol.com</a></nav></div></header>
+<nav class="nav-links" aria-label="Main"><a href="/#services">Diensten</a><a href="/#portfolio">Portfolio</a><a class="market-link" href="/pricing/#packages">Amazon</a><a class="market-link" href="#pakketten">bol.com</a><span class="lang-toggle" aria-label="Language"><a href="/bol-com-listing-images/#packages" hreflang="en">EN</a><span>|</span><a href="/nl/bol-com-productafbeeldingen/#pakketten" hreflang="nl" class="active" aria-current="true">NL</a></span></nav></div></header>
 <main>
 <div class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › bol.com productafbeeldingen</div>
 <section class="hero"><div class="wrap">
@@ -318,12 +311,6 @@ document.querySelectorAll('[data-package]').forEach(function(a){a.addEventListen
 })();
 </script><script id="lang-menu-js">
 (function(){
- var popup=document.getElementById('lang-popup');
- var close=document.getElementById('lang-popup-close');
- try{if(popup&&localStorage.getItem('bds-lang-choice'))popup.hidden=true;}catch(e){}
- function rememberLang(v){try{localStorage.setItem('bds-lang-choice',v);}catch(e){}}
- if(close&&popup){close.addEventListener('click',function(){rememberLang('closed');popup.hidden=true;});}
- if(popup){popup.querySelectorAll('[data-lang-choice]').forEach(function(a){a.addEventListener('click',function(){rememberLang(a.getAttribute('data-lang-choice'));});});}
  document.querySelectorAll('.lang-wrap').forEach(function(wrap){
   var btn=wrap.querySelector('.lang-btn'),menu=wrap.querySelector('.lang-menu');
   if(!btn||!menu)return;
@@ -341,7 +328,7 @@ document.querySelectorAll('[data-package]').forEach(function(a){a.addEventListen
   document.querySelectorAll('.lang-menu').forEach(function(m){m.hidden=true;});
  });
  document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){document.querySelectorAll('.lang-menu').forEach(function(m){m.hidden=true;});if(popup)popup.hidden=true;}
+  if(e.key==='Escape'){document.querySelectorAll('.lang-menu').forEach(function(m){m.hidden=true;});}
  });
 })();
 </script></body></html>
