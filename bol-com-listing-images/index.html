@@ -176,6 +176,29 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 .reveal.in{opacity:1;transform:none}.pkg-card.reveal.in.featured{transform:translateY(-14px)}
 @media(max-width:860px){.pkg-grid{grid-template-columns:1fr}.pkg-card.featured{order:-1}.section{padding:54px 0}.nav-in{gap:10px}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.badge::after{animation:none}html{scroll-behavior:auto}}
+
+/* FBA-style pricing layout (style only; own words/prices) */
+.pkg-section{background:linear-gradient(180deg,#f7f5f2 0,#fff 78%)}
+.pkg-section .eyebrow,.pkg-section h2{text-align:center}
+.pkg-section h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+.pkg-section .sub{text-align:center;margin-left:auto;margin-right:auto}
+.pkg-grid{gap:22px;padding-top:18px;margin-top:44px}
+.pkg-card{padding:0;overflow:hidden;border-radius:26px;border-color:#e3ddd5}
+.pkg-top{min-height:118px;padding:24px 28px;color:#fff;background:linear-gradient(135deg,#0b4f4a,#0f766e);display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.pkg-top::after{content:"";position:absolute;right:-34px;top:-34px;width:118px;height:118px;border:22px solid rgba(255,255,255,.14);border-radius:50%}
+.pkg-card.featured .pkg-top{background:linear-gradient(135deg,#083b37,#0b4f4a 55%,#14b8a6)}
+.pkg-count{font-family:"Archivo",sans-serif;font-size:2.6rem;font-weight:900;line-height:1;position:relative;z-index:1}
+.pkg-count small{font-family:inherit;font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+.pkg-body{padding:28px;display:flex;flex-direction:column;flex:1}
+.pkg-card h3{font-size:1.45rem}
+.pkg-card .price{font-size:3.4rem;margin:18px 0 4px}
+.pkg-card .per{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pkg-includes{margin:20px 0 4px;font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.pkg-card ul{margin:14px 0 28px;gap:13px}
+.pkg-card .btn{min-height:56px;border-radius:14px;font-size:1rem}
+.badge{z-index:2;background:#f59e0b;color:#1c1005;box-shadow:0 10px 24px rgba(245,158,11,.35)}
+@media(max-width:860px){.pkg-grid{gap:26px}.pkg-top{min-height:104px}.pkg-body{padding:24px}}
+
 </style>
 <style id="lang-menu-fix">
 .lang-wrap{position:relative;display:inline-block}
