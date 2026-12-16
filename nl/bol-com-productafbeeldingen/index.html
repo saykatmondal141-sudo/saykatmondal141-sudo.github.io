@@ -179,10 +179,11 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.badge::after{animation:none}html{scroll-behavior:auto}}
 
 /* FBA-style pricing layout (style only; own words/prices) */
-.pkg-section{background:linear-gradient(180deg,#f7f5f2 0,#fff 78%)}
-.pkg-section .eyebrow,.pkg-section h2{text-align:center}
-.pkg-section h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
-.pkg-section .sub{text-align:center;margin-left:auto;margin-right:auto}
+.pkg-section{background:linear-gradient(180deg,#f7f5f2 0,#fff 78%);padding:84px 0 76px;scroll-margin-top:82px}
+.pkg-section .eyebrow{text-align:center;margin:0 auto 14px}
+.pkg-section h2{text-align:center;margin:0 auto;max-width:22ch;font-size:clamp(2.55rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em}.pkg-section h2 .accent{color:var(--brand);display:block}
+.pkg-section .sub{text-align:center;margin:18px auto 0;max-width:42rem;line-height:1.65}
+@media(max-width:860px){.pkg-section{padding:56px 0 60px;scroll-margin-top:74px}.pkg-section h2{font-size:clamp(2.25rem,11vw,3rem)}.pkg-section .sub{margin-top:14px}}
 .pkg-grid{gap:22px;padding-top:18px;margin-top:44px}
 .pkg-card{padding:0;overflow:hidden;border-radius:26px;border-color:#e3ddd5}
 .pkg-top{min-height:118px;padding:24px 28px;color:#fff;background:linear-gradient(135deg,#0b4f4a,#0f766e);display:flex;flex-direction:column;justify-content:flex-end;position:relative}
@@ -258,8 +259,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}footer
 </div></section>
 
 <section class="section pkg-section" id="pakketten"><div class="wrap">
-<p class="eyebrow">Pakketten</p><h2>Pakketten afgestemd op wat je nodig hebt</h2>
-<p class="sub">Wat kosten bol.com productafbeeldingen? Vanaf $150 voor 5 afbeeldingen. De Complete Set met 8 afbeeldingen ($170) is per afbeelding het voordeligst. Alle voorwaarden staan op de <a href="/pricing/#packages">pakkettenpagina</a> (Engels).</p>
+<h2>Pakketten afgestemd op <span class="accent">wat je nodig hebt</span></h2>
+<p class="sub">Of je nu verkoopt op Amazon of bol.com, kies een eenvoudige set productafbeeldingen die bij je product past. Sets beginnen bij $150 voor 5 afbeeldingen, met eerst een gratis review van je listing. Alle voorwaarden staan op de <a href="/pricing/#packages">pakkettenpagina</a> (Engels).</p>
 <div class="pkg-grid">
 <article class="pkg-card reveal" id="starter"><div class="pkg-top" data-pkg="starter"><span class="pkg-count">5<small>afbeeldingen</small></span></div><div class="pkg-body">
         
