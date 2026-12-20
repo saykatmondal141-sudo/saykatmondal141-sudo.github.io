@@ -1,0 +1,46 @@
+name: Extract v51 website pack
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Inspect ZIP
+        run: |
+          ls -lh v51-whey-portfolio-upload.zip
+          unzip -l v51-whey-portfolio-upload.zip | head -100
+          unzip -l v51-whey-portfolio-upload.zip | grep -E '(^|/)index\.html$'
+
+      - name: Extract website files
+        run: |
+          unzip -o v51-whey-portfolio-upload.zip
+          rm v51-whey-portfolio-upload.zip
+          rm .github/workflows/extract-v51.yml
+
+      - name: Verify extracted files
+        run: |
+          test -f index.html
+          grep -i "whey" index.html | head -20 || true
+          echo "Whey mentions in index.html:"
+          grep -io "whey" index.html | wc -l || true
+          echo "Image files:"
+          find images -type f | wc -l
+          ls -lh index.html
+
+      - name: Commit extracted website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Update website to v51 whey portfolio"
+          git push
