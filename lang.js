@@ -25,7 +25,7 @@
     "Main image": "Hoofdafbeelding", "Lifestyle image": "Lifestyle-afbeelding",
     "Skincare lifestyle": "Huidverzorging lifestyle", "Power bank": "Powerbank",
     "headphones": "koptelefoons", "and": "en", "sunscreen": "zonnebrand",
-    "sets — see all 87 images below.": "sets — bekijk alle 87 afbeeldingen hieronder.",
+    "sets — see all 95 images below.": "sets — bekijk alle 95 afbeeldingen hieronder.",
     "Amazon & bol.com listing design services": "Amazon- & bol.com-listingdesign diensten",
     "Listing design for Amazon and bol.com sellers. Every image has one clear job.":
       "Listingdesign voor Amazon- en bol.com-verkopers. Elke afbeelding heeft één duidelijke taak.",
@@ -59,8 +59,8 @@
     "From photos": "Van foto's", "Captions": "Ondertitels",
     "Selected work · Portfolio": "Geselecteerd werk · Portfolio",
     "Real listing design, image by image": "Echt listingdesign, afbeelding voor afbeelding",
-    "11 complete sets — electronics, skincare, supplements, coffee and pet care. Main image, infographics and lifestyle images. Tap to view larger.":
-      "11 complete sets — elektronica, huidverzorging, supplementen, koffie en huisdierverzorging. Hoofdafbeelding, infographics en lifestyle-afbeeldingen. Tik om groter te bekijken.",
+    "12 complete sets — electronics, skincare, supplements, coffee and pet care. Main image, infographics and lifestyle images. Tap to view larger.":
+      "12 complete sets — elektronica, huidverzorging, supplementen, koffie en huisdierverzorging. Hoofdafbeelding, infographics en lifestyle-afbeeldingen. Tik om groter te bekijken.",
     "Want a set like this?": "Wilt u zo'n set?", "All": "Alles", "Electronics": "Elektronica",
     "Skincare & Medical": "Huidverzorging & medisch",
     "Featured · 8 images": "Uitgelicht · 8 afbeeldingen", "View set": "Bekijk set",
@@ -196,7 +196,7 @@
     "Working to a launch date? Tell us the date in your first email and we will confirm what is possible.":
       "Werkt u naar een lanceringsdatum? Vertel de datum in uw eerste e-mail en wij bevestigen wat mogelijk is.",
     "See the work first": "Bekijk eerst het werk",
-    "Browse 11 portfolio sets (87 images) on the": "Bekijk 11 portfoliosets (87 afbeeldingen) op de",
+    "Browse 12 portfolio sets (95 images) on the": "Bekijk 12 portfoliosets (95 afbeeldingen) op de",
     "homepage portfolio": "homepage portfolio",
     "How it works": "Hoe het werkt", "1. Free review": "1. Gratis review",
     "Email or WhatsApp your Amazon link. We show what is unclear and what to improve first.":
