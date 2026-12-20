@@ -12,7 +12,7 @@
     "We fix that.": "Wij lossen dat op.",
     "Design not converting shoppers?": "Zet uw design shoppers niet om in kopers?",
     "Let’s make it sell.": "Laten we het laten verkopen.",
-    "Shoppers decide in seconds. Clean, minimalist listing images, infographics and Amazon A+ Content that earn the click and build trust.":
+    "Shoppers decide in seconds. Clean, minimalist listing images, infographics that earn the click and build trust.":
       "Shoppers beslissen in seconden. Schone, minimalistische productafbeeldingen en infographics die de klik verdienen en vertrouwen opbouwen.",
     "Request a free listing review": "Vraag een gratis listingreview aan",
     "View portfolio": "Bekijk portfolio",
@@ -104,7 +104,7 @@
       "Uw Amazon- of bol.com-link en beste foto's. Logo en merkkleuren helpen.",
     "Do you offer both Amazon listing design and bol.com listing design?":
       "Biedt u zowel Amazon- als bol.com-listingdesign aan?",
-    "Yes — main images, infographics and, if eligible, Amazon A+ Content.":
+    "Yes — main images, infographics, lifestyle images and short product video.":
       "Ja — hoofdafbeeldingen, infographics en lifestyle-afbeeldingen.",
     "What does the free listing review include?": "Wat houdt de gratis listingreview in?",
     "Email your link. We'll show what's unclear and what to improve first.":
