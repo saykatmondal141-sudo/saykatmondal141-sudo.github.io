@@ -2,7 +2,7 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://saykatmondal141-sudo.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image>
       <image:loc>https://saykatmondal141-sudo.github.io/images/amazon-listing-main-image-design-for-white-over-ear-wireless-headphone-17.webp</image:loc>
       <image:title>Amazon listing main image design for white over-ear wireless headphones on a clean white background</image:title>
@@ -386,10 +386,14 @@
   </url>
   <url>
     <loc>https://saykatmondal141-sudo.github.io/pricing/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://saykatmondal141-sudo.github.io/bol-com-listing-images/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://saykatmondal141-sudo.github.io/nl/bol-com-productafbeeldingen/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
