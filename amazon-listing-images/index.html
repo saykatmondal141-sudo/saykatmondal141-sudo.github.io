@@ -367,4 +367,4 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('main .section h2,main .sub,main .prose,.shots figure,.card,main details').forEach(function(el){if(el.closest('.reveal'))return;el.classList.add('ri');el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentNode.children,el)%4)*90+'ms';el.addEventListener('transitionend',function(){if(el.classList.contains('in'))el.style.transitionDelay='0ms'});io.observe(el)});
 document.documentElement.classList.add('motion');
 })();
-</script><script src="/lang.js?v=5" defer></script></body></html>
+</script><script src="/lang.js?v=6" defer></script></body></html>
