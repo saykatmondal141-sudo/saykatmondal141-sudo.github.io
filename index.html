@@ -224,7 +224,7 @@ section{scroll-margin-top:92px}
 @media (max-width:640px){.wa-float{right:14px;padding:13px 18px;min-height:50px;font-size:.93rem}}
 
 /* Nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:26px;min-height:70px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.04rem;letter-spacing:-.02em;white-space:nowrap}
 .brand-mark{width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none}
@@ -334,7 +334,7 @@ section{scroll-margin-top:92px}
 .portfolio-note{margin-top:22px;color:var(--muted);font-weight:700;font-size:.95rem}
 .portfolio-note a{color:var(--brand);font-weight:800;text-underline-offset:3px;padding:4px 2px}
 dialog.lightbox{border:0;padding:0;background:transparent;width:min(880px,94vw);max-width:94vw;color:var(--ink)}
-dialog.lightbox::backdrop{background:rgba(16,8,8,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.lightbox::backdrop{background:rgba(16,8,8,.88);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .lb-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lb-imgwrap{background:#fff;display:grid;place-items:center}
 .lb-imgwrap img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;max-height:calc(100dvh - 210px)}
@@ -598,13 +598,13 @@ html{overflow-x:clip}
 .hero{isolation:isolate;background-size:auto,auto,44px 44px,44px 44px,220% 220%;animation:heroGrid 14s linear infinite}
 @keyframes heroGrid{0%{background-position:0 0,0 0,0 0,0 0,0% 50%}100%{background-position:0 0,0 0,44px 44px,44px 0,100% 50%}}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;will-change:transform}
-.hero::before{width:560px;height:560px;left:-140px;top:-190px;background:radial-gradient(circle at 35% 35%,rgba(20,184,166,.55),rgba(15,118,110,.18) 55%,transparent 72%);animation:blobA 11s ease-in-out infinite alternate}
-.hero::after{width:620px;height:620px;right:-180px;top:-120px;background:radial-gradient(circle at 60% 40%,rgba(245,158,11,.42),rgba(20,184,166,.20) 52%,transparent 72%);animation:blobB 13s ease-in-out infinite alternate}
-@keyframes blobA{from{transform:translate(0,0) scale(1)}to{transform:translate(150px,95px) scale(1.22)}}
-@keyframes blobB{from{transform:translate(0,0) scale(1.15)}to{transform:translate(-160px,120px) scale(.92)}}
+.hero::before{width:560px;height:560px;left:-140px;top:-190px;background:radial-gradient(circle at 35% 35%,rgba(20,184,166,.55),rgba(15,118,110,.18) 55%,transparent 72%);animation:blobA 18s ease-in-out infinite alternate}
+.hero::after{width:620px;height:620px;right:-180px;top:-120px;background:radial-gradient(circle at 60% 40%,rgba(245,158,11,.42),rgba(20,184,166,.20) 52%,transparent 72%);animation:blobB 20s ease-in-out infinite alternate}
+@keyframes blobA{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,45px) scale(1.10)}}
+@keyframes blobB{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-75px,55px) scale(.97)}}
 .hero>.wrap,.hero-strip{position:relative;z-index:1}
-.motion-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(20,184,166,.75) 55%,rgba(11,79,74,.55));box-shadow:0 14px 30px rgba(11,79,74,.28);animation:orbFloat 5s ease-in-out infinite alternate;will-change:transform}
-@keyframes orbFloat{from{transform:translateY(16px) scale(.92)}to{transform:translateY(-26px) scale(1.08)}}
+.motion-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(20,184,166,.75) 55%,rgba(11,79,74,.55));box-shadow:0 8px 18px rgba(11,79,74,.18);animation:orbFloat 8s ease-in-out infinite alternate;will-change:transform}
+@keyframes orbFloat{from{transform:translateY(8px) scale(.97)}to{transform:translateY(-12px) scale(1.03)}}
 
 /* Headline, kicker, buttons, chips — always moving */
 .hero .kicker{position:relative;animation:heroRiseIn .8s cubic-bezier(.22,1,.36,1) both,kickerBob 3.6s ease-in-out 1s infinite}
@@ -622,7 +622,7 @@ html{overflow-x:clip}
 @keyframes btnShine{0%{left:-70%}55%,100%{left:125%}}
 .hero-chips li{animation:chipFloat 4.2s ease-in-out infinite}
 .hero-chips li:nth-child(2){animation-delay:-1.05s}.hero-chips li:nth-child(3){animation-delay:-2.1s}.hero-chips li:nth-child(4){animation-delay:-3.15s}
-@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .hero-chips b{display:inline-block;animation:countPop 2.4s ease-in-out infinite}
 @keyframes countPop{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
 .hero-points .tick{animation:tickPop 2.8s ease-in-out infinite}
@@ -634,11 +634,11 @@ html{overflow-x:clip}
 .hero-collage figure{animation:cardFloat 5.2s ease-in-out infinite;will-change:transform}
 .hero-collage figure:nth-child(2){animation-delay:-1.7s}
 .hero-collage figure:nth-child(3){animation-delay:-3.4s}
-@keyframes cardFloat{0%,100%{transform:translateY(10px) rotate(-1.1deg)}50%{transform:translateY(-16px) rotate(1.1deg)}}
+@keyframes cardFloat{0%,100%{transform:translateY(5px) rotate(-.55deg)}50%{transform:translateY(-8px) rotate(.55deg)}}
 .hero-collage figure.mid{animation-name:cardFloatMid}
-@keyframes cardFloatMid{0%,100%{transform:translateY(-8px) rotate(.8deg) scale(1.015)}50%{transform:translateY(14px) rotate(-.8deg) scale(1.015)}}
+@keyframes cardFloatMid{0%,100%{transform:translateY(-4px) rotate(.4deg) scale(1.008)}50%{transform:translateY(7px) rotate(-.4deg) scale(1.008)}}
 .hero-collage img{animation:heroPanZoom 7s ease-in-out infinite alternate}
-@keyframes heroPanZoom{from{transform:scale(1.02) translate(-1.6%,-1%)}to{transform:scale(1.14) translate(1.6%,1.4%)}}
+@keyframes heroPanZoom{from{transform:scale(1.01) translate(-.8%,-.5%)}to{transform:scale(1.07) translate(.8%,.7%)}}
 .hero-tag{position:relative;overflow:hidden}
 .hero-tag::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(20,184,166,.22) 50%,transparent 70%);transform:translateX(-110%);animation:tagSweep 3.8s ease-in-out infinite}
 @keyframes tagSweep{0%{transform:translateX(-110%)}60%,100%{transform:translateX(110%)}}
@@ -661,10 +661,10 @@ html{overflow-x:clip}
 @keyframes numBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) scale(1.08)}}
 .featured-grid .cover-card{animation:featuredFloat 5.6s ease-in-out infinite}
 .featured-grid .cover-card:nth-child(2){animation-delay:-1.85s}.featured-grid .cover-card:nth-child(3){animation-delay:-3.7s}
-@keyframes featuredFloat{0%,100%{transform:translateY(7px)}50%{transform:translateY(-11px)}}
+@keyframes featuredFloat{0%,100%{transform:translateY(4px)}50%{transform:translateY(-6px)}}
 .cover-img img,.work-img img{animation:coverPan 8s ease-in-out infinite alternate}
 .cover-grid .cover-card:nth-child(even) .cover-img img,.portfolio-grid .work:nth-child(even) .work-img img{animation-delay:-4s}
-@keyframes coverPan{from{transform:scale(1.03) translateY(-1.2%)}to{transform:scale(1.11) translateY(1.2%)}}
+@keyframes coverPan{from{transform:scale(1.015) translateY(-.6%)}to{transform:scale(1.06) translateY(.6%)}}
 .cover-card:hover .cover-img img,.cover-card:focus-visible .cover-img img,.work:hover .work-img img,.work:focus-visible .work-img img{animation:none;transform:scale(1.13) rotate(.6deg)}
 .process .step:hover{animation:none}
 .cover-badge,.work-num{animation:badgeBob 2.9s ease-in-out infinite}
@@ -674,7 +674,7 @@ html{overflow-x:clip}
 .process .step{animation:stepFloat 5s ease-in-out infinite}
 .process .step:nth-child(2){animation-delay:-1s}.process .step:nth-child(3){animation-delay:-2s}
 .process .step:nth-child(4){animation-delay:-3s}.process .step:nth-child(5){animation-delay:-4s}
-@keyframes stepFloat{0%,100%{transform:translateY(6px)}50%{transform:translateY(-9px)}}
+@keyframes stepFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
 .process .step::before{animation:stepNum 2.6s ease-in-out infinite}
 @keyframes stepNum{0%,100%{transform:scale(1)}50%{transform:scale(1.16) translateY(-2px)}}
 .faq details{transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .25s ease}
@@ -689,8 +689,8 @@ html{overflow-x:clip}
 @media (max-width:760px){
  .hero::before{width:340px;height:340px;left:-150px;top:-120px}
  .hero::after{width:380px;height:380px;right:-190px;top:-80px}
- @keyframes cardFloat{0%,100%{transform:translateY(6px) rotate(-.7deg)}50%{transform:translateY(-10px) rotate(.7deg)}}
- @keyframes cardFloatMid{0%,100%{transform:translateY(-5px) rotate(.5deg)}50%{transform:translateY(9px) rotate(-.5deg)}}
+ @keyframes cardFloat{0%,100%{transform:translateY(3px) rotate(-.35deg)}50%{transform:translateY(-5px) rotate(.35deg)}}
+ @keyframes cardFloatMid{0%,100%{transform:translateY(-3px) rotate(.25deg)}50%{transform:translateY(5px) rotate(-.25deg)}}
 }
 @media (prefers-reduced-motion:reduce){
  .hero,.hero::before,.hero::after,.motion-orb,.hero .kicker,.hero .kicker::before,.hero h1 .hl,.hero h1 .hl::after,
@@ -711,8 +711,8 @@ html{overflow-x:clip}
    the hover-tilt transform instead of fighting it. No new visible text. */
 #portfolio{position:relative;isolation:isolate}
 #portfolio::before,#portfolio::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;will-change:transform}
-#portfolio::before{width:520px;height:520px;left:-190px;top:6%;background:radial-gradient(circle at 35% 35%,rgba(20,184,166,.40),rgba(15,118,110,.14) 55%,transparent 72%);animation:blobA 12s ease-in-out infinite alternate}
-#portfolio::after{width:560px;height:560px;right:-210px;bottom:2%;background:radial-gradient(circle at 60% 40%,rgba(245,158,11,.34),rgba(20,184,166,.16) 52%,transparent 72%);animation:blobB 14s ease-in-out infinite alternate}
+#portfolio::before{width:520px;height:520px;left:-190px;top:6%;background:radial-gradient(circle at 35% 35%,rgba(20,184,166,.40),rgba(15,118,110,.14) 55%,transparent 72%);animation:blobA 19s ease-in-out infinite alternate}
+#portfolio::after{width:560px;height:560px;right:-210px;bottom:2%;background:radial-gradient(circle at 60% 40%,rgba(245,158,11,.34),rgba(20,184,166,.16) 52%,transparent 72%);animation:blobB 21s ease-in-out infinite alternate}
 .featured-grid,.cover-grid{perspective:1200px}
 /* Every portfolio card floats, all the time, staggered */
 #portfolio .cover-card{animation:pfFloat 4.8s ease-in-out infinite;will-change:translate,rotate}
@@ -724,15 +724,15 @@ html{overflow-x:clip}
 #portfolio .cover-card:nth-child(7){animation-delay:-1.2s}
 #portfolio .cover-card:nth-child(8){animation-delay:-2s}
 #portfolio .cover-grid .cover-card:nth-child(even){animation-name:pfFloatAlt}
-@keyframes pfFloat{0%,100%{translate:0 11px;rotate:-.85deg}50%{translate:0 -15px;rotate:.85deg}}
-@keyframes pfFloatAlt{0%,100%{translate:0 -13px;rotate:.8deg}50%{translate:0 12px;rotate:-.8deg}}
+@keyframes pfFloat{0%,100%{translate:0 6px;rotate:-.4deg}50%{translate:0 -8px;rotate:.4deg}}
+@keyframes pfFloatAlt{0%,100%{translate:0 -7px;rotate:.4deg}50%{translate:0 6px;rotate:-.4deg}}
 #portfolio .cover-card:hover,#portfolio .cover-card:focus-visible{box-shadow:0 30px 60px rgba(11,79,74,.24)}
 /* Stronger, clearly visible image pan/zoom in every card */
 #portfolio .cover-img img{animation:pfPan 6.5s ease-in-out infinite alternate}
 #portfolio .cover-card:nth-child(even) .cover-img img{animation-direction:alternate-reverse;animation-delay:-3.2s}
 #portfolio .cover-card:nth-child(3n) .cover-img img{animation-name:pfPanDiag}
-@keyframes pfPan{from{transform:scale(1.06) translate(-2.4%,-1.6%)}to{transform:scale(1.19) translate(2.4%,1.8%)}}
-@keyframes pfPanDiag{from{transform:scale(1.17) translate(2.2%,-2%) rotate(.7deg)}to{transform:scale(1.06) translate(-2.2%,2%) rotate(-.7deg)}}
+@keyframes pfPan{from{transform:scale(1.03) translate(-1.2%,-.8%)}to{transform:scale(1.10) translate(1.2%,.9%)}}
+@keyframes pfPanDiag{from{transform:scale(1.09) translate(1.1%,-1%) rotate(.35deg)}to{transform:scale(1.03) translate(-1.1%,1%) rotate(-.35deg)}}
 #portfolio .cover-card:hover .cover-img img,#portfolio .cover-card:focus-visible .cover-img img{animation:none;transform:scale(1.16) rotate(.8deg)}
 /* Looping shine sweep across every cover image */
 #portfolio .cover-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.34) 50%,transparent 68%);transform:translateX(-115%);animation:pfShine 4.4s ease-in-out infinite}
@@ -759,8 +759,8 @@ html{overflow-x:clip}
 @media (max-width:760px){
  #portfolio::before{width:320px;height:320px;left:-160px}
  #portfolio::after{width:340px;height:340px;right:-170px}
- @keyframes pfFloat{0%,100%{translate:0 7px;rotate:-.6deg}50%{translate:0 -10px;rotate:.6deg}}
- @keyframes pfFloatAlt{0%,100%{translate:0 -9px;rotate:.55deg}50%{translate:0 8px;rotate:-.55deg}}
+ @keyframes pfFloat{0%,100%{translate:0 4px;rotate:-.3deg}50%{translate:0 -5px;rotate:.3deg}}
+ @keyframes pfFloatAlt{0%,100%{translate:0 -5px;rotate:.3deg}50%{translate:0 4px;rotate:-.3deg}}
 }
 @media (prefers-reduced-motion:reduce){
  #portfolio::before,#portfolio::after,#portfolio .cover-card,#portfolio .cover-img img,
@@ -777,8 +777,8 @@ html{overflow-x:clip}
    itself wipes out and the next phrase wipes in (question -> fix).
    No separate dark panel below the headline. */
 .hero{padding-top:148px}
-.swing-wrap{position:absolute;top:0;left:50%;width:2px;height:96px;margin-left:-1px;z-index:4;pointer-events:none;transform-origin:50% 0;animation:tagPendulum 4.4s ease-in-out infinite alternate;will-change:transform}
-@keyframes tagPendulum{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
+.swing-wrap{position:absolute;top:0;left:50%;width:2px;height:96px;margin-left:-1px;z-index:4;pointer-events:none;transform-origin:50% 0;animation:tagPendulum 6s ease-in-out infinite alternate;will-change:transform}
+@keyframes tagPendulum{from{transform:rotate(8deg)}to{transform:rotate(-8deg)}}
 .swing-string{display:block;width:2px;height:100%;margin:0 auto;background:linear-gradient(180deg,rgba(11,79,74,.08),rgba(11,79,74,.6));border-radius:2px}
 .swing-tag{position:absolute;left:50%;bottom:-28px;width:62px;height:62px;margin-left:-31px;border-radius:18px;background:linear-gradient(145deg,#14b8a6,#0f766e 55%,#0b4f4a);box-shadow:0 18px 34px rgba(11,79,74,.35),inset 0 1px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.85rem;font-weight:900;letter-spacing:-.02em}
 .swing-tag::before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#faf7f2;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
@@ -865,12 +865,12 @@ html{overflow-x:clip}
 #portfolio .portfolio-row .cover-card:hover,#portfolio .portfolio-row .cover-card:focus-visible{border-color:#2dd4bf;box-shadow:0 32px 64px rgba(0,0,0,.5)}
 #portfolio .portfolio-row .cover-img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:22px;background:#0b2e2a}
 #portfolio .portfolio-row .cover-img.tall-scroll{aspect-ratio:auto;border-radius:22px}
-#portfolio .portfolio-row .cover-badge{top:14px;left:14px;background:rgba(6,35,31,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#portfolio .portfolio-row .cover-badge{top:14px;left:14px;background:rgba(6,35,31,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #portfolio .portfolio-row .featured-card .cover-badge{background:rgba(15,118,110,.88)}
 #portfolio .portfolio-row .cover-view{top:14px;right:14px;bottom:auto;background:rgba(6,35,31,.82)}
 #portfolio .portfolio-row .cover-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:64px 16px 16px;background:linear-gradient(180deg,transparent,rgba(3,18,16,.55) 45%,rgba(3,18,16,.88));pointer-events:none}
 #portfolio .portfolio-row .cover-cap b{color:#fff;font-size:1.12rem;line-height:1.22;max-width:64%;animation:none;text-shadow:0 2px 10px rgba(0,0,0,.45)}
-#portfolio .portfolio-row .cover-cap small{flex:none;margin:0;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.78rem;white-space:nowrap}
+#portfolio .portfolio-row .cover-cap small{flex:none;margin:0;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff;font-size:.78rem;white-space:nowrap}
 @media (max-width:760px){
  .portfolio-row{gap:14px;padding-top:16px;padding-bottom:24px}
  #portfolio .portfolio-row .cover-card{flex-basis:72vw;aspect-ratio:3/4.3;border-radius:18px}
@@ -901,8 +901,8 @@ html{overflow-x:clip}
      badge/headline/subtext/CTAs (hero .wrap is z-index:1, tag z-index:0).
      Original implementation, Sir's branding only. */
   .hero{padding-top:76px}
-  .swing-wrap{top:0;height:540px;z-index:0;animation:tagPendulumWide 2.6s cubic-bezier(.37,0,.63,1) infinite alternate}
-  @keyframes tagPendulumWide{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}
+  .swing-wrap{top:0;height:540px;z-index:0;animation:tagPendulumWide 4.2s cubic-bezier(.37,0,.63,1) infinite alternate}
+  @keyframes tagPendulumWide{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
   .swing-string{width:2px;background:linear-gradient(180deg,rgba(11,79,74,.10),rgba(11,79,74,.55))}
   .swing-tag{width:112px;height:112px;margin-left:-56px;bottom:-56px;border-radius:30px;font-size:3.2rem}
   .swing-tag::before{top:12px;width:14px;height:14px;margin-left:-7px}
@@ -910,14 +910,14 @@ html{overflow-x:clip}
   @media (max-width:1100px){
     .hero{padding-top:70px}
     .swing-wrap{height:460px;animation-name:tagPendulumMid}
-    @keyframes tagPendulumMid{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+    @keyframes tagPendulumMid{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
     .swing-tag{width:96px;height:96px;margin-left:-48px;bottom:-48px;border-radius:26px;font-size:2.7rem}
     .swing-tag::after{border-radius:26px}
   }
   @media (max-width:760px){
     .hero{padding-top:60px}
     .swing-wrap{height:min(460px,118vw);animation-name:tagPendulumSmall}
-    @keyframes tagPendulumSmall{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+    @keyframes tagPendulumSmall{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
     .swing-tag{width:76px;height:76px;margin-left:-38px;bottom:-38px;border-radius:21px;font-size:2.15rem}
     .swing-tag::before{top:9px;width:11px;height:11px;margin-left:-5.5px}
     .swing-tag::after{border-radius:21px}
@@ -933,12 +933,12 @@ html{overflow-x:clip}
      and the 'sell more' accent shift teal -> green -> warm yellow
      over the 5.2s swing period (2.6s each way), clearly visible. */
   .cycle-stack .h-line.q{color:#332e2a}
-  .cycle-stack .h-line.fix{background:linear-gradient(92deg,#0b4f4a,#0f766e 30%,#16a34a 55%,#d97706 82%,#f59e0b);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:hCycle 10s cubic-bezier(.22,1,.36,1) infinite,fixColourSwing 2.6s ease-in-out infinite alternate}
+  .cycle-stack .h-line.fix{background:linear-gradient(92deg,#0b4f4a,#0f766e 30%,#16a34a 55%,#d97706 82%,#f59e0b);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:hCycle 10s cubic-bezier(.22,1,.36,1) infinite,fixColourSwing 4.2s ease-in-out infinite alternate}
   .cycle-stack .h-line.fix:nth-child(3){animation-delay:4s,0s}
   .cycle-stack .h-line.fix:nth-child(5){animation-delay:8s,0s}
   @keyframes fixColourSwing{from{background-position:0% 50%}to{background-position:100% 50%}}
-  .hero h1 .hl{background:linear-gradient(92deg,#0b4f4a,#14b8a6 32%,#22c55e 58%,#f59e0b 88%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fixColourSwing 2.6s ease-in-out infinite alternate}
-  .hero h1 .hl::after{background:linear-gradient(90deg,#0f766e,#22c55e,#f59e0b,#0f766e);background-size:280% 100%;animation:fixColourSwing 2.6s ease-in-out infinite alternate}
+  .hero h1 .hl{background:linear-gradient(92deg,#0b4f4a,#14b8a6 32%,#22c55e 58%,#f59e0b 88%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fixColourSwing 4.2s ease-in-out infinite alternate}
+  .hero h1 .hl::after{background:linear-gradient(90deg,#0f766e,#22c55e,#f59e0b,#0f766e);background-size:280% 100%;animation:fixColourSwing 4.2s ease-in-out infinite alternate}
   @media (prefers-reduced-motion:reduce){
     .cycle-stack .h-line.fix{background:none;color:var(--brand);-webkit-text-fill-color:var(--brand);animation:none!important}
     .hero h1 .hl{background:linear-gradient(92deg,#0b4f4a,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:none!important}
@@ -2651,7 +2651,7 @@ body.sticky-dismissed .sticky-bar{display:none}
       o.style.left=sp[0]+'%'; o.style.top=sp[1]+'%';
       o.style.width=sp[2]+'px'; o.style.height=sp[2]+'px';
       o.style.animationDelay=(-i*0.85)+'s';
-      o.style.opacity=(0.55+ (i%3)*0.15).toFixed(2);
+      o.style.opacity=(0.35+ (i%3)*0.10).toFixed(2);
       hero.appendChild(o);
     });
   }
@@ -2676,7 +2676,7 @@ body.sticky-dismissed .sticky-bar{display:none}
       if(ticking) return; ticking=true;
       requestAnimationFrame(function(){
         var y=window.scrollY||0;
-        var par=Math.max(-26,Math.min(26,y*0.045));
+        var par=Math.max(-12,Math.min(12,y*0.022));
         collage.style.setProperty('--par',par.toFixed(1)+'px');
         ticking=false;
       });
@@ -2691,10 +2691,10 @@ body.sticky-dismissed .sticky-bar{display:none}
       el.classList.add('tilt');
       el.addEventListener('pointermove',function(e){
         var r=el.getBoundingClientRect();
-        var rx=((e.clientY-r.top)/r.height-0.5)*-9;
-        var ry=((e.clientX-r.left)/r.width-0.5)*11;
+        var rx=((e.clientY-r.top)/r.height-0.5)*-4.5;
+        var ry=((e.clientX-r.left)/r.width-0.5)*5.5;
         el.style.transition='transform .12s ease-out';
-        el.style.transform='perspective(820px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-8px) scale(1.02)';
+        el.style.transform='perspective(820px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-4px) scale(1.01)';
       },{passive:true});
       el.addEventListener('pointerleave',function(){
         el.style.transition='transform .45s cubic-bezier(.22,1,.36,1)';
