@@ -437,51 +437,153 @@
     "— Minimalist listing design for bol.com sellers.": "— Minimalistisch listingdesign voor bol.com-verkopers.",
     "Choose your package": "Kies uw pakket"
   };
+  Object.assign(NL, {
+ "JPG/PNG, Amazon-ready sizes + editable PSD source files": "JPG/PNG, Amazon-klare formaten + bewerkbare PSD-bronbestanden",
+ "Dutch": "Nederlands",
+ "Infographics": "Infographics",
+ "Headphone": "Koptelefoon",
+ "Magnetic Power Bank": "Magnetische powerbank",
+ "Sunscreen Face Stick": "Zonnebrandstick",
+ "Skincare": "Huidverzorging",
+ "7 images": "7 afbeeldingen",
+ "Sunscreen Cream": "Zonnebrandcrème",
+ "8 images": "8 afbeeldingen",
+ "Wireless Earbuds": "Draadloze oordopjes",
+ "Magnetic Phone Case": "Magnetisch telefoonhoesje",
+ "Magnesium Supplement": "Magnesiumsupplement",
+ "Health": "Gezondheid",
+ "Iced Coffee": "IJskoffie",
+ "Food & Drink": "Eten & drinken",
+ "Pet Care Spray": "Verzorgingsspray voor huisdieren",
+ "Pet Care": "Huisdierverzorging",
+ "Instant Coffee": "Oploskoffie",
+ "Magnesium Glycinate": "Magnesiumglycinaat",
+ "Whey Protein": "Whey-eiwit",
+ "Headphone listing design": "Listingdesign koptelefoon",
+ "Complete headphone set: main image, battery, noise-cancelling and sound infographics, plus lifestyle images — one consistent style.": "Complete koptelefoonset: hoofdbeeld, infographics over batterij, ruisonderdrukking en geluid, plus sfeerbeelden in één stijl.",
+ "Lifestyle & use-case": "Lifestyle & gebruik",
+ "01 · Main image": "01 · Hoofdafbeelding",
+ "Magnetic power bank listing design": "Listingdesign magnetische powerbank",
+ "A complete Amazon / bol.com-style image set for a black magnetic wireless power bank: a clean main image, feature and technology infographics, a magnetic snap demonstration, plus outdoor, gaming and multi-device lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor een zwarte magnetische draadloze powerbank: een strak hoofdbeeld, infographics over functies en techniek, een demonstratie van de magnetische klik en beelden voor buiten, gaming en meerdere apparaten.",
+ "Lifestyle & demo": "Lifestyle & demo",
+ "Infographic · size &amp; weight": "Infographic · formaat en gewicht",
+ "Sunscreen face stick listing design": "Listingdesign zonnebrandstick",
+ "A complete Amazon / bol.com-style skincare image set for an SPF 50 sunscreen face stick: a clean main image, benefit and formula infographics, simple how-to-use steps, a before & after comparison, plus beach and everyday-carry lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor een SPF 50-zonnebrandstick: een strak hoofdbeeld, infographics over voordelen en formule, gebruiksstappen, een voor-en-navergelijking en beelden voor strand en onderweg.",
+ "How-to & lifestyle": "Gebruik & lifestyle",
+ "Infographic · clean &amp; gentle": "Infographic · zuiver en mild",
+ "Sunscreen cream listing design": "Listingdesign zonnebrandcrème",
+ "A complete Amazon / bol.com-style medical skincare image set for an SPF 100 sunscreen cream: a clean main image, benefit, ingredient and no-white-cast infographics, a before & after comparison, plus two beach lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor een medische SPF 100-zonnebrandcrème: een strak hoofdbeeld, infographics over voordelen, ingrediënten en geen witte waas, een voor-en-navergelijking en twee strandbeelden.",
+ "Lifestyle set": "Lifestyleset",
+ "Wireless earbuds listing design": "Listingdesign draadloze oordopjes",
+ "A complete Amazon / bol.com-style electronics image set for black wireless earbuds with an LED charging case: a clean main image, feature, display and battery infographics, pairing and touch-control demonstrations, plus lifestyle and use-case images.": "Een complete set in Amazon-/bol.com-stijl voor zwarte draadloze oordopjes met LED-oplaadcase: een strak hoofdbeeld, infographics over functies, display en batterij, demonstraties van koppelen en aanraakbediening en sfeerbeelden.",
+ "Magnetic phone case listing design": "Listingdesign magnetisch telefoonhoesje",
+ "A complete Amazon / bol.com-style phone-accessories image set for a navy magnetic phone case: a clean main image, drop, raised-edge and layer-protection infographics, a magnetic-charging demonstration, plus soft-touch, grip and pocket lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor een marineblauw magnetisch telefoonhoesje: een strak hoofdbeeld, infographics over valbescherming, verhoogde randen en lagen, een laaddemonstratie en beelden over grip en broekzak.",
+ "Magnesium supplement listing design": "Listingdesign magnesiumsupplement",
+ "A complete Amazon / bol.com-style health-supplement image set for a magnesium bottle: a clean main image, benefit, daily-dose, vitamin and bone-support infographics, plus muscle-relaxation, sleep and active-lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor een pot magnesium: een strak hoofdbeeld, infographics over voordelen, dagdosering, vitamines en botten, plus beelden over spierontspanning, slaap en actief leven.",
+ "Iced coffee listing design": "Listingdesign ijskoffie",
+ "A complete Amazon / bol.com-style food & beverage image set for a coffee-concentrate pump bottle: a clean main image, crafted-coffee and product-benefit infographics, plus pour, origin, energy, workday and refresh lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor een pompfles koffieconcentraat: een strak hoofdbeeld, infographics over ambacht en voordelen, plus beelden over inschenken, herkomst, energie, werkdag en verfrissing.",
+ "Pet care spray listing design": "Listingdesign huisdierspray",
+ "A complete Amazon / bol.com-style pet care image set for a flea & tick spray for dogs: a clean main image, benefit and vet-approved infographics, a two-step how-to-apply image, plus warm lifestyle images with happy, healthy dogs.": "Een complete set in Amazon-/bol.com-stijl voor een vlooien- en tekenspray voor honden: een strak hoofdbeeld, infographics over voordelen en dierenartsgoedkeuring, een gebruiksuitleg in twee stappen en warme beelden met blije honden.",
+ "Instant coffee listing design": "Listingdesign oploskoffie",
+ "A complete Amazon / bol.com-style food & beverage image set for a glass jar of instant coffee: a clean main image, dark-roast benefit infographics and an instant-preparation image, plus farm-origin, energy, focus and shared-moments lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor een glazen pot oploskoffie: een strak hoofdbeeld, infographics over dark roast, een bereidingsbeeld en beelden over herkomst, energie, focus en samen genieten.",
+ "Origin & lifestyle": "Herkomst & lifestyle",
+ "Magnesium glycinate listing design": "Listingdesign magnesiumglycinaat",
+ "A complete Amazon / bol.com-style health supplement image set for magnesium glycinate capsules: a clean main image, key-benefit, clean-formula and mind-and-body infographics, plus sleep, calm, running and workout lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor magnesiumglycinaatcapsules: een strak hoofdbeeld, infographics over voordelen, zuivere formule en lichaam en geest, plus beelden over slaap, rust, hardlopen en training.",
+ "Sleep & active lifestyle": "Slaap & actief leven",
+ "Whey protein listing design": "Listingdesign whey-eiwit",
+ "A complete Amazon / bol.com-style supplement image set for chocolate whey protein powder: a clean main image, benefit, comparison and how-to-use infographics, plus shopping, workout and before-and-after lifestyle images.": "Een complete set in Amazon-/bol.com-stijl voor chocolade-whey-eiwitpoeder: een strak hoofdbeeld, infographics over voordelen, vergelijking en gebruik, plus beelden over winkelen, training en voor-en-na.",
+ "Lifestyle & before/after": "Lifestyle & voor/na",
+ "12 sets • 95 images": "12 sets • 95 afbeeldingen",
+ "Amazon listing image design": "Amazon-listingafbeeldingen",
+ "› Amazon listing images": "› Amazon-listingafbeeldingen",
+ "Amazon Listing Image Design Service": "Design van Amazon-listingafbeeldingen",
+ "Main images, infographics and lifestyle images for Amazon sellers, especially in electronics and skincare. Packages start at $150 for 5 images.": "Hoofdafbeeldingen, infographics en sfeerbeelden voor Amazon-verkopers, vooral in elektronica en huidverzorging. Pakketten vanaf $150 voor 5 afbeeldingen.",
+ "Headphone listing image set": "Listingset koptelefoon",
+ "Over-ear wireless headphones. A shopper cannot hear or try them on, so the set has to show battery life, noise cancelling, sound and comfort.": "Draadloze over-ear koptelefoon. Een koper kan hem niet horen of passen, dus de set moet batterijduur, ruisonderdrukking, geluid en comfort laten zien.",
+ "Main image: the product alone on white, easy to read as a thumbnail.": "Hoofdbeeld: alleen het product op wit, goed leesbaar als miniatuur.",
+ "Battery life: one large figure answers a common first question.": "Batterijduur: één groot getal beantwoordt een veelgestelde vraag.",
+ "Noise cancelling: explains what ANC does for the listener.": "Ruisonderdrukking: legt uit wat ANC voor de luisteraar doet.",
+ "Sound: an exploded view makes the driver visible.": "Geluid: een opengewerkt beeld toont de driver.",
+ "Lifestyle: shows size and fit on a real head.": "Sfeerbeeld: toont maat en pasvorm op een echt hoofd.",
+ "Immersion: pictures the listening experience.": "Beleving: verbeeldt de luisterervaring.",
+ "Use cases: home, flight, work and train in one view.": "Gebruik: thuis, vlucht, werk en trein in één beeld.",
+ "Comfort: closes on long, relaxed wear.": "Comfort: sluit af met lang, ontspannen dragen.",
+ "Sunscreen listing image set": "Listingset zonnebrand",
+ "An SPF 50 face stick. Skincare buyers want to know how it looks on skin, how to apply it and what is in it.": "Een SPF 50-stick. Kopers willen weten hoe het eruitziet op de huid, hoe je het aanbrengt en wat erin zit.",
+ "Main image: shows the stick format at a glance.": "Hoofdbeeld: toont de stickvorm in één oogopslag.",
+ "Main benefit: addresses worry about white cast and greasiness.": "Hoofdvoordeel: neemt zorgen over witte waas en vettigheid weg.",
+ "Lifestyle: places the product where it is used.": "Sfeerbeeld: plaatst het product waar het gebruikt wordt.",
+ "How to use: three steps for a format some buyers are new to.": "Gebruik: drie stappen voor een vorm die voor sommigen nieuw is.",
+ "Features: targeted care, make-up friendly, travel ready.": "Kenmerken: gerichte verzorging, geschikt onder make-up, handig op reis.",
+ "Everyday carry: shows how small it is.": "Onderweg: laat zien hoe klein het is.",
+ "Formula: answers ingredient and sensitive-skin questions.": "Formule: beantwoordt vragen over ingrediënten en gevoelige huid.",
+ "Amazon main image rules": "Amazon-regels voor de hoofdafbeelding",
+ "The main image needs a pure white background (RGB 255, 255, 255), the product filling about 85% of the frame, and no added text, badges or props. Export at least 1,600 pixels on the longest side so shoppers can zoom. Some categories have extra rules, so check Seller Central for yours.": "De hoofdafbeelding heeft een zuiver witte achtergrond (RGB 255, 255, 255), het product vult ongeveer 85% van het beeld, zonder extra tekst, badges of attributen. Exporteer minimaal 1.600 pixels op de langste zijde om te kunnen zoomen. Sommige categorieën hebben extra regels; controleer Seller Central.",
+ "Infographics that answer buyer questions": "Infographics die kopersvragen beantwoorden",
+ "Each secondary image gets one job: size, contents, how it works or why it is different. We only print claims you can back up, which matters most for skincare and supplements.": "Elke extra afbeelding heeft één taak: formaat, inhoud, werking of onderscheid. We drukken alleen claims af die u kunt onderbouwen, vooral belangrijk bij huidverzorging en supplementen.",
+ "Designed to read on a phone": "Leesbaar op de telefoon",
+ "Many shoppers see your gallery on a small screen. We use short labels, large type and strong contrast, and put the most important answers in the first images.": "Veel kopers zien uw galerij op een klein scherm. We gebruiken korte labels, grote letters en sterk contrast, met de belangrijkste antwoorden vooraan.",
+ "Amazon listing image packages": "Pakketten voor Amazon-listingafbeeldingen",
+ "Starter $150": "Starter $150",
+ "Complete $170": "Compleet $170",
+ "Launch $250": "Launch $250",
+ "Amazon listing image design questions": "Vragen over Amazon-listingdesign",
+ "Selling on bol.com instead? See bol.com packages": "Verkoopt u op bol.com? Bekijk de bol.com-pakketten",
+ "See 95 portfolio images": "Bekijk 95 portfolio-afbeeldingen",
+ "Effective listing design that helps your product sell more on Amazon & bol.com": "Effectief listingdesign waarmee uw product meer verkoopt op Amazon & bol.com",
+ "bol.com listing image design that helps your product sell": "bol.com-listingafbeeldingen die uw product helpen verkopen",
+ "Listing images not getting clicks? We fix that.": "Krijgen uw afbeeldingen geen klikken? Wij lossen dat op.",
+ "Packages from $150.": "Pakketten vanaf $150.",
+ "5 images · €28 per image": "5 afbeeldingen · €28 per afbeelding",
+ "8 images · about €20 per image (29% less per image than Starter)": "8 afbeeldingen · ongeveer €20 per afbeelding (29% minder per afbeelding dan Starter)",
+ "10 images + short product video · €23 per image, video included": "10 afbeeldingen + korte productvideo · €23 per afbeelding, video inbegrepen",
+ "Packages start at €139 for 5 images. The 8-image Complete Set is €159 (about €20 per image) and the 10-image Launch Bundle with a short product video is €229.": "Pakketten starten vanaf €139 voor 5 afbeeldingen. Het Complete pakket met 8 afbeeldingen is €159 (ongeveer €20 per afbeelding) en de Launch Bundle met 10 afbeeldingen en een korte productvideo is €229.",
+ "Main images, infographics and lifestyle images for Amazon sellers, especially in electronics and skincare. Packages start at €139 for 5 images.": "Hoofdafbeeldingen, infographics en sfeerbeelden voor Amazon-verkopers, vooral in elektronica en huidverzorging. Pakketten vanaf €139 voor 5 afbeeldingen.",
+ "Starter €139": "Starter €139",
+ "Complete €159": "Compleet €159",
+ "Launch €229": "Launch €229",
+ "Packages from €139.": "Pakketten vanaf €139."
+});
 
-  var originals = new WeakMap();
-  function nodes() {
-    var out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        var p = n.parentElement;
-        if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT;
-        return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      }
-    });
-    while (w.nextNode()) out.push(w.currentNode);
-    return out;
+  var originals = new WeakMap(), current = "en";
+  var KEY = "bds-lang:" + location.pathname, DEF = document.documentElement.getAttribute("data-default-lang") || "en";
+  function tr(n) {
+    var p = n.parentElement;
+    if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) return;
+    if (!originals.has(n)) originals.set(n, n.nodeValue);
+    var o = originals.get(n), k = o.trim().replace(/\s+/g, " ");
+    var v = current === "nl" && NL[k] ? o.match(/^\s*/)[0] + NL[k] + o.match(/\s*$/)[0] : o;
+    if (n.nodeValue !== v) n.nodeValue = v;
   }
-  function apply(lang) {
-    document.documentElement.lang = lang === "nl" ? "nl" : "en";
-    nodes().forEach(function (n) {
-      if (!originals.has(n)) originals.set(n, n.nodeValue);
-      var orig = originals.get(n), key = orig.trim().replace(/\s+/g, " ");
-      if (lang === "nl" && NL[key]) {
-        var lead = orig.match(/^\s*/)[0], tail = orig.match(/\s*$/)[0];
-        n.nodeValue = lead + NL[key] + tail;
-      } else {
-        n.nodeValue = orig;
-      }
-    });
+  function walk(root) {
+    if (root.nodeType === 3) return tr(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) tr(w.currentNode);
+  }
+  function apply(lang, save) {
+    current = lang; document.documentElement.lang = lang;
+    walk(document.body);
     document.querySelectorAll(".lang-toggle a").forEach(function (a) {
       var on = a.getAttribute("data-lang") === lang;
       a.classList.toggle("active", on);
       if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
-    try { localStorage.setItem("bds-lang", lang); } catch (e) {}
+    if (!save) return;
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
     var url = new URL(location.href);
-    if (lang === "nl") url.searchParams.set("lang", "nl"); else url.searchParams.delete("lang");
+    if (lang === DEF) url.searchParams.delete("lang"); else url.searchParams.set("lang", lang);
     history.replaceState(null, "", url);
   }
   function init() {
     var q = new URLSearchParams(location.search).get("lang"), saved = null;
-    try { saved = localStorage.getItem("bds-lang"); } catch (e) {}
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
     document.querySelectorAll(".lang-toggle a").forEach(function (a) {
-      a.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        apply(a.getAttribute("data-lang") === "nl" ? "nl" : "en");
-      });
+      a.addEventListener("click", function (ev) { ev.preventDefault(); apply(a.getAttribute("data-lang"), true); });
     });
-    if (q === "nl" || (!q && saved === "nl")) apply("nl");
+    apply(q === "nl" || q === "en" ? q : saved || DEF, false);
+    new MutationObserver(function (list) {
+      list.forEach(function (m) { m.addedNodes.forEach(walk); });
+    }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
