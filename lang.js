@@ -439,7 +439,7 @@
   };
   Object.assign(NL, {
  "JPG/PNG, Amazon-ready sizes + editable PSD source files": "JPG/PNG, Amazon-klare formaten + bewerkbare PSD-bronbestanden",
- "Dutch": "Nederlands",
+ "Dutch": "Dutch",
  "Infographics": "Infographics",
  "Headphone": "Koptelefoon",
  "Magnetic Power Bank": "Magnetische powerbank",
@@ -542,7 +542,12 @@
  "Starter €139": "Starter €139",
  "Complete €159": "Compleet €159",
  "Launch €229": "Launch €229",
- "Packages from €139.": "Pakketten vanaf €139."
+ "Packages from €139.": "Pakketten vanaf €139.",
+ "Prices in EUR, per product. 50% to start, 50% on approval. Free listing review first — no sales guarantees. Not sure which one? Send your link and we'll recommend a package.": "Prijzen in EUR, per product. 50% om te starten, 50% bij goedkeuring. Eerst een gratis listingreview — geen verkoopgaranties. Weet u niet welke? Stuur uw link en wij raden een pakket aan.",
+ "Yes. Prices are in EUR per product: 50% to start, 50% on approval.": "Ja. Prijzen zijn in EUR per product: 50% bij de start, 50% na goedkeuring.",
+ "FAQ": "Veelgestelde vragen",
+ "See portfolio": "Bekijk portfolio",
+ "homepage portfolio": "homepage-portfolio",
 });
 
   var originals = new WeakMap(), current = "en";
